@@ -45,7 +45,7 @@ export function createApp() {
         const heading = document.querySelector(`#${section} h1`);
         heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); window.scrollTo(0,0);
     }
-    function invalidate() { result = null; series = null; selectedIds = null; for (const b of document.querySelectorAll('[data-step="results"]'))
+    function invalidate() { token++; result = null; series = null; selectedIds = null; for (const b of document.querySelectorAll('[data-step="results"]'))
         b.disabled = true; }
     function setupRules(c) { config = { ...c }; const list = $('rule-list'); list.replaceChildren(); for (const [key, title, desc, defaultValue] of defs) {
         const row = el('div', null, 'rule-row'), label = el('label', null, 'check'), check = el('input');
@@ -90,7 +90,7 @@ export function createApp() {
         let e = $(id);
         e.replaceChildren(new Option('Selecione', ''));
         headers.forEach((h, i) => e.add(new Option(`${i + 1}. ${h || '(sem nome)'}`, String(i))));
-    } let normalized = headers.map(x => x.trim().toLowerCase()); const pick = (id, names, fallback) => { let i = normalized.findIndex(n => names.includes(n)); $(id).value = String(i >= 0 ? i : Math.min(fallback, headers.length - 1)); }; pick('date-col', ['data', 'date'], 0); pick('time-col', ['hora', 'time', 'horario', 'horário'], 1); pick('timestamp-col', ['timestamp', 'datetime', 'data/hora'], 0); pick('value-col', ['peso', 'valor', 'value', 'weight'], headers.length - 1); $('mode').value = headers.length === 2 ? 'combined' : 'split'; let sample = source?.rows[0]?.cells ?? []; $('date-format').value = sample.some(x => /\d{4}-\d{2}-\d{2}/.test(x)) ? 'iso' : 'br'; $('decimal').value = sample.some(x => /^[+-]?\d+\.\d+$/.test(x)) ? '.' : ','; syncMode(); }
+    } let normalized = headers.map(x => x.trim().toLowerCase()); const pick = (id, names, fallback) => { let i = normalized.findIndex(n => names.includes(n)); $(id).value = String(i >= 0 ? i : Math.min(fallback, headers.length - 1)); }; pick('date-col', ['data', 'date'], 0); pick('time-col', ['hora', 'time', 'horario', 'horário'], 1); pick('timestamp-col', ['timestamp', 'datetime', 'data/hora'], 0); pick('value-col', ['peso', 'valor', 'value', 'weight'], headers.length - 1); $('mode').value = headers.length === 2 ? 'combined' : 'split'; let sample = source?.rows[0]?.cells ?? []; $('date-format').value = sample.some(x => /\d{4}-\d{2}-\d{2}/.test(x)) ? 'iso' : 'br'; const values = (source?.rows ?? []).slice(0, 20).map(r => String(r.cells[Number($('value-col').value)] ?? '').trim()); $('decimal').value = values.some(x => /^[+-]?\d+\.\d+$/.test(x)) && !values.some(x => /^[+-]?\d+,\d+$/.test(x)) ? '.' : ','; syncMode(); }
     function syncMode() { let split = $('mode').value === 'split'; $('date-label').hidden = !split; $('time-label').hidden = !split; $('timestamp-label').hidden = split; }
     function preview() { let t = $('preview'); t.replaceChildren(); if (!source) {
         $('preview-info').textContent = 'Selecione uma estrutura válida.';

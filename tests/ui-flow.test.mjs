@@ -68,3 +68,28 @@ test('controller: empty views, demo, filters, report download, reset and reimpor
   await get('map-next').click();assert.equal(get('rules').hidden,false);
   await get('run').click();await settle(()=>!get('results').hidden);assert.equal(get('metric-total').textContent,'2');
 });
+
+test('QA05: decimal suggestion uses selected value column and later fractional rows',async()=>{
+  const {get,nav}=installDOM();await import('../src/app.mjs?qa05');
+  await nav('new').click();
+  await get('file').fire('change',{target:{files:[new File(['data;hora;valor\n2026-12-02;08:00;0\n2026-12-02;08:01;0.5'],'decimal.csv')]}});
+  await settle(()=>!get('mapping').hidden);
+  assert.equal(get('decimal').value,'.');
+  await get('map-next').click();await get('run').click();await settle(()=>!get('results').hidden);
+  assert.equal(get('metric-flagged').textContent,'0');
+});
+
+test('QA06: rule edits cancel an audit scheduled but not yet executed',async()=>{
+  const {get,nav}=installDOM();await import('../src/app.mjs?qa06');
+  await nav('new').click();
+  await get('file').fire('change',{target:{files:[new File(['data;hora;valor\n2026-12-02;08:00;2'],'race.csv')]}});
+  await settle(()=>!get('mapping').hidden);await get('map-next').click();
+  let resume;globalThis.requestAnimationFrame=fn=>{resume=fn;};
+  const pending=get('run').click();assert.equal(typeof resume,'function');
+  get('enable-max').checked=true;get('value-max').value='1';await get('rules').fire('input');
+  resume();await pending;
+  assert.equal(get('results').hidden,true);
+  assert.equal(get('rules').hidden,false);
+  assert.equal(get('run').disabled,false);
+  await nav('reports').click();assert.equal(get('report-content').hidden,true);
+});
