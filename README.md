@@ -2,54 +2,85 @@
 
 **Transforme dados em confiança.**
 
-Ferramenta de auditoria de dados temporais concebida para localizar inconsistências em registros numéricos de equipamentos, explicar evidências e exportar relatórios. O caso demonstrativo será de pesagens inteiramente fictícias, aplicável a outros tipos de séries temporais.
+Auditoria local de séries temporais: importe registros de equipamentos, configure regras, investigue ocorrências e exporte relatórios. Protótipo para processo seletivo. A demonstração de pesagens é inteiramente fictícia. Nenhuma IA é usada durante o funcionamento.
 
-**Estado atual: planejamento para aprovação.** Este repositório contém somente documentação. Ainda não há aplicativo executável nem endereço publicado.
+**Versão 0.1.0 — MVP implementado, núcleo testado; validação de navegador e publicação pendentes.** Consulte [tests/evidence.md](tests/evidence.md).
 
-## Documentação
+## Como usar
 
-- [SPEC.md](SPEC.md) — requisitos, arquitetura, interface, regras, formatos e critérios de aceitação.
-- [PLAN.md](PLAN.md) — implementação em oito tarefas, interfaces, testes e critérios de conclusão.
-- [DECISIONS.md](DECISIONS.md) — decisões técnicas, justificativas, ferramentas verificadas e limitações.
-- [CHANGELOG.md](CHANGELOG.md) — histórico real de entregas.
+1. Abra a versão distribuída `DataGuard-offline.html` diretamente em um navegador moderno. Se estiver usando o código-fonte modular, execute o servidor local abaixo.
+2. Clique em **Testar demonstração** para auditar a amostra fictícia, ou selecione/arraste seu próprio CSV, TXT ou LOG.
+3. Confira o formato e mapeie as colunas de data, hora e valor. Escolha decimal e formato de data.
+4. Habilite regras pertinentes, configure parâmetros e execute a auditoria.
+5. Consulte métricas, gráfico (selecione um ponto suspeito), distribuições e tabela. Os filtros afetam a apresentação, não o resultado integral.
+6. Exporte CSV (todas ou filtradas), HTML completo ou baixe o original. Para PDF, abra o relatório HTML baixado e use Ctrl+P → Salvar como PDF.
 
-## Uso previsto após implementação
+## Desenvolvimento e testes
 
-Importar CSV, TXT ou LOG compatível (ou testar demo), confirmar mapeamento de data/hora/valor, configurar regras, executar auditoria, investigar ocorrências no gráfico e tabela e exportar CSV/HTML. Os arquivos serão processados no navegador, preservando os bytes originais. Uma ocorrência é um alerta para revisão, não uma comprovação de falha.
-
-## Desenvolvimento previsto
-
-HTML/CSS/JS nativo, sem build e sem dependências de runtime. Node 22+ para testes, Python 3 para servidor local e navegador moderno. Somente depois de existir `index.html` e os testes:
+Não há dependências de runtime, npm install, banco de dados, servidor de aplicação ou API. Para a edição modular, use Node 22+ e Python 3:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 # abrir http://127.0.0.1:8000/ no navegador
 # em outro terminal:
 node --test tests/*.test.mjs
+node tests/performance.mjs
+node scripts/standalone.mjs DataGuard-offline.html
 ```
 
-Em sistemas com `python3`, substituir `python` por `python3`. Não abrir via `file://`: módulos ES requerem origem HTTP. Não é preciso instalar npm packages.
+O arquivo modular `index.html` requer HTTP por causa dos módulos ES; o HTML autônomo gerado incorpora os mesmos módulos, CSS e ícone, sem rede. Ele usa hashes CSP para permitir somente seu script e estilo incorporados. A versão autônoma foi validada sintaticamente e pelos hashes, não executada em navegador nesta sessão.
 
-## Git e publicação (após aprovação)
+## Formatos e limites
 
-Os documentos podem ser extraídos do ZIP. Para preservar o histórico do Git local, usar o bundle entregue separadamente:
+Um arquivo/uma série por auditoria, UTF-8 (com ou sem BOM), até 5 MiB, 50 mil registros, 100 colunas. CSV/TXT/LOG delimitados por `;`, `,`, TAB ou `|`; cabeçalho opcional. Campos citados aceitam delimitadores, aspas escapadas e quebras de linha.
+
+```csv
+data;hora;valor
+02/12/2026;08:00:00;0,25
+02/12/2026;08:01:00;0,30
+```
+
+Timestamp combinado ISO ou brasileiro, sem fuso explícito:
+
+```csv
+timestamp,valor
+2026-12-02T08:00:00,0.25
+```
+
+Log simples sem cabeçalho:
+
+```text
+2026-12-02 08:00:00 0.25
+02/12/2026 08:01:00 0,30
+```
+
+Use um formato de data e decimal por arquivo. Sem separadores de milhares, notação científica, unidades no valor, JSON, logs livres ou XLSX. O parser conserva o número da linha física, inclusive registros com campos inválidos. Arquivos com aspas estruturalmente malformadas são rejeitados.
+
+## Regras e demonstração
+
+Regras configuráveis: mínimo, máximo, aumento e redução abruptos, duplicatas, campos vazios, valores/datas inválidos, lacunas, estagnação, ordem cronológica e valores estatisticamente atípicos. IQR: quartis Q1/Q3 por interpolação linear na posição `(n−1)p` entre valores de primeiros registros válidos de cada instante; sinaliza valores fora de `Q1−k×IQR` e `Q3+k×IQR`. Padrão sugerido k=1,5; requer cinco instantes e IQR positivo. A regra vem desabilitada no preset de demonstração para conservar o resultado aprovado; habilite em Editar regras para experimentar.
+
+A amostra tem 13 registros, 8 sinalizados, 5 sem ocorrências detectadas (38,5%), 10 ocorrências e 1 crítica. Linhas esperadas: 4 e 13 aumento; 8 redução; 7 estagnação; 10 duplicata; 11 lacuna e ordem; 12 mínimo; 13 máximo; 14 valor inválido. Esses resultados são calculados, não fixados na interface.
+
+## Privacidade e escopo
+
+Sem uploads, telemetria, APIs, persistência ou IA integrada. Dados tratados como texto, renderização com DOM seguro e CSV com neutralização de fórmulas textuais. Os bytes originais não são modificados. Regras desabilitadas reduzem cobertura. Indícios não comprovam defeitos; pausas, resets ou distribuições assimétricas podem ser legítimos. Não use o sistema como certificação de integridade.
+
+## Git e publicação
+
+O histórico inclui o planejamento aprovado, commits de implementação, testes, correções e documentação. O trabalho está na branch `feat/mvp`; `main` mantém o planejamento original. Para clonar o bundle distribuído:
 
 ```sh
-git clone dataguard-planejamento.bundle DataGuard
+git clone -b feat/mvp dataguard-implementacao.bundle DataGuard
 cd DataGuard
-git switch -c feat/mvp
 ```
 
-Se usar somente ZIP, inicializar `git init -b main` e fazer commit dos documentos antes de criar `feat/mvp`. O repositório remoto ainda não foi identificado/criado. Criar um repositório vazio DataGuard no GitHub (sem README automático), selecionar visibilidade conforme autorização e conceder acesso ao conector, ou usar Git local autenticado. Vincular o remoto correto, sem sobrescrever conteúdo existente:
+O remoto não foi encontrado pelo conector. Após revisão e autorização, crie um repositório vazio DataGuard, associe o remoto correto, envie `feat/mvp`, revise e integre à main. No GitHub Pages, selecione Settings → Pages → Deploy from a branch → main / (root). O projeto usa caminhos relativos e `.nojekyll`. Nenhum dado real deve ser publicado. Não há URL de produção verificada.
 
-```sh
-git remote remove origin  # somente se origin apontar para o bundle local
-git remote add origin https://github.com/SEU-USUARIO/DataGuard.git
-git push -u origin main
-```
+## Documentação
 
-Substituir `SEU-USUARIO` pelo login real. Se não existir origin, pular o primeiro comando. Após implementar/testar e revisar `feat/mvp`, integrar a main. Para publicar sem custo adicional, usar um repositório público autorizado em conta GitHub Free, Settings → Pages → Deploy from a branch → main / (root) → Save. A raiz terá `index.html` e `.nojekyll`. O endereço esperado segue o padrão `https://SEU-USUARIO.github.io/DataGuard/`; não é um link ativo. Verificar URL efetiva, assets relativos, demo, downloads e console. Repositório público deixa código/documentos visíveis; não publicar dados reais. Não alterar visibilidade nem publicar sem autorização específica.
-
-## Privacidade e limites previstos
-
-Sem APIs, IA em runtime, login, uploads externos, telemetria ou banco de dados. Sessão em memória, um arquivo/uma série, até 5 MiB/50 mil linhas/100 colunas, formatos documentados. O relatório não altera registros originais. O projeto não certifica a integridade dos dados nem detecta todo tipo de falha.
+- [SPEC.md](SPEC.md) — planejamento aprovado original.
+- [PLAN.md](PLAN.md) — plano original e critérios.
+- [DECISIONS.md](DECISIONS.md) — decisões e ajustes de implementação.
+- [CHANGELOG.md](CHANGELOG.md) — histórico de entregas.
+- [tests/evidence.md](tests/evidence.md) — verificação, pendências e limites.

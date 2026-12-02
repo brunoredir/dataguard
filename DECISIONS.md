@@ -31,3 +31,10 @@
 ## Aprovação
 
 A aprovação cobre SPEC.md e PLAN.md e as propostas acima. Publicação pública é uma ação separada. Mudanças futuras de escopo ou contrato entram aqui e no changelog antes de alterar produção.
+
+## Ajustes autorizados pelo pedido de implementação (02/12/2026)
+
+- D10 — O pedido mais recente acrescenta regra estatística e exige desativação individual. Mantidas as nove regras planejadas, separado campo vazio (`MISSING`) de inválido (`INVALID`) e acrescentado `OUTLIER` por IQR. Duplicata, ordem, vazio e inválido também podem ser desligados. Um registro inválido continua excluído das comparações mesmo com regra desativada. IQR desabilitado no preset original para preservar o teste golden; parâmetro sugerido 1,5. Natureza objetiva vs revisão humana informada por ocorrência. A regra estatística não é diagnóstico.
+- D11 — HTML autônomo adicional para execução sem servidor, gerado do mesmo código; script e CSS com hashes CSP. Distribuição modular continua principal para GitHub Pages.
+- D12 — Sem repositório DataGuard acessível pelo conector; mantida branch local `feat/mvp`, sem merge, push ou publicação. Sem subagente independente nem scripts Superpowers materializados; instruções originais consultadas, execução nativa. Design Taste Frontend consultada e adaptada a dashboard. Chromium instalado, mas política administrativa bloqueou navegação HTTP local e file://; gate original não executado.
+- D13 — Para escala visual, pontos suspeitos são agrupados por célula de pixels acima de 500, seleção filtra todos os IDs do grupo; controles de intervalo permitem metade inicial/final. A tabela preserva todos os resultados. Amostragem de registros normais mantém primeiro/último. Não foi validado visualmente.
