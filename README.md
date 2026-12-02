@@ -4,16 +4,16 @@
 
 Auditoria local de séries temporais: importe registros de equipamentos, configure regras, investigue ocorrências e exporte relatórios. Protótipo para processo seletivo. A demonstração de pesagens é inteiramente fictícia. Nenhuma IA é usada durante o funcionamento.
 
-**Versão 0.1.0 — MVP implementado, núcleo testado; validação de navegador e publicação pendentes.** Consulte [tests/evidence.md](tests/evidence.md).
+**Versão 0.2.0 — interface SaaS operacional, núcleo e controlador testados; validação de navegador e publicação pendentes.** Consulte [tests/evidence.md](tests/evidence.md).
 
 ## Como usar
 
 1. Abra a versão distribuída `DataGuard-offline.html` diretamente em um navegador moderno. Se estiver usando o código-fonte modular, execute o servidor local abaixo.
-2. Clique em **Testar demonstração** para auditar a amostra fictícia, ou selecione/arraste seu próprio CSV, TXT ou LOG.
+2. Na Visão geral, clique em **Testar demonstração** para auditar a amostra fictícia. Para um arquivo próprio, abra **Nova auditoria** e selecione/arraste um CSV, TXT ou LOG.
 3. Confira o formato e mapeie as colunas de data, hora e valor. Escolha decimal e formato de data.
 4. Habilite regras pertinentes, configure parâmetros e execute a auditoria.
-5. Consulte métricas, gráfico (selecione um ponto suspeito), distribuições e tabela. Os filtros afetam a apresentação, não o resultado integral.
-6. Exporte CSV (todas ou filtradas), HTML completo ou baixe o original. Para PDF, abra o relatório HTML baixado e use Ctrl+P → Salvar como PDF.
+5. Consulte indicadores e gráfico em **Visão geral**; investigue evidências e use os filtros em **Anomalias**. Os filtros afetam a apresentação, não o resultado integral.
+6. Em **Relatórios**, exporte CSV (todas ou filtradas), HTML completo ou baixe o original. Para PDF, abra o relatório HTML baixado e use Ctrl+P → Salvar como PDF.
 
 ## Desenvolvimento e testes
 
@@ -25,6 +25,8 @@ python -m http.server 8000 --bind 127.0.0.1
 # em outro terminal:
 node --test tests/*.test.mjs
 node tests/performance.mjs
+# Verificação estática opcional (Python com bs4 e tinycss2 já instalados):
+python tests/design-check.py
 node scripts/standalone.mjs DataGuard-offline.html
 ```
 

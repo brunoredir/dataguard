@@ -1,5 +1,22 @@
 # Changelog — DataGuard
 
+## [0.2.0] — 2026-12-02 — interface operacional SaaS
+
+### Alterado
+- Navegação em cinco áreas: Visão geral, Nova auditoria, Anomalias, Relatórios e Demonstração.
+- Identidade azul-marinho, sistema de espaçamento e componentes, indicadores consolidados, distribuição por categoria, tabela e filtros.
+- Fluxo de importação com etapas, estados vazios e exportações centralizadas. Gráfico SVG adapta a largura e a densidade dos rótulos.
+- Controles com foco visível, navegação por teclado prevista e respeito a movimento reduzido.
+
+### Corrigido
+- Limpeza de sessão remove dados também do DOM, filtros e controles de mapeamento.
+- Prévia disponível ao revisitar mapeamento da demonstração.
+
+### Verificação
+- 34 testes Node aprovados, incluindo integração do controlador em DOM simulado; 10 pares de cores com contraste >= 4,5:1; regras CSS conferidas em 1440, 1024, 768 e 390 px.
+- Chromium bloqueado por política administrativa; sem verificação visual, teclado real ou downloads reais. GATE: NOT RUN.
+- Branch local `feat/saas-interface`; sem publicação remota ou revisão independente.
+
 ## [0.1.0] — 2026-12-02 — implementação local
 
 ### Adicionado

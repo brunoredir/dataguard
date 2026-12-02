@@ -38,3 +38,11 @@ A aprovação cobre SPEC.md e PLAN.md e as propostas acima. Publicação públic
 - D11 — HTML autônomo adicional para execução sem servidor, gerado do mesmo código; script e CSS com hashes CSP. Distribuição modular continua principal para GitHub Pages.
 - D12 — Sem repositório DataGuard acessível pelo conector; mantida branch local `feat/mvp`, sem merge, push ou publicação. Sem subagente independente nem scripts Superpowers materializados; instruções originais consultadas, execução nativa. Design Taste Frontend consultada e adaptada a dashboard. Chromium instalado, mas política administrativa bloqueou navegação HTTP local e file://; gate original não executado.
 - D13 — Para escala visual, pontos suspeitos são agrupados por célula de pixels acima de 500, seleção filtra todos os IDs do grupo; controles de intervalo permitem metade inicial/final. A tabela preserva todos os resultados. Amostragem de registros normais mantém primeiro/último. Não foi validado visualmente.
+
+## Redesenho v0.2.0
+
+- Aplicação operacional: menu lateral no desktop, navegação horizontal em grade nos dispositivos menores; sem landing page, fotos, shaders ou ornamentos.
+- Estado inicial sem métricas fictícias; a demonstração é uma ação explícita. Resultados e anomalias compartilham a tabela e os filtros para manter uma única fonte de estado.
+- Exportações centralizadas em Relatórios, preservando escopo CSV e original. Limpar sessão descarta dados do controlador e da interface.
+- SVG adapta largura e reduz quantidade de rótulos em telas pequenas; sem alterar o modelo do gráfico ou os algoritmos.
+- Revisão visual real pendente por política do Chromium; validação estática e DOM simulado são evidências complementares, não equivalentes.
