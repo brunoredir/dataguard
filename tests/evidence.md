@@ -58,3 +58,5 @@ Conclusão: código entregue como MVP local com núcleo testado, não como relea
 - Playwright/Chromium: tentativa HTTP retorna `net::ERR_BLOCKED_BY_ADMINISTRATOR`; teste browser.py atualizado para os destinos e larguras 1440/1024/768/390, mas interrompido antes da primeira interação. Não alteramos a política. GATE: NOT RUN — scripts/kit não materializados e navegador bloqueado.
 - Superpowers: orientações originais consultadas na etapa anterior e aplicadas a regressões; execução inline sem subagentes nem scripts auxiliares. Revisão própria. Design Taste Frontend: adaptação de dashboard operacional, referências consultadas; a saída da leitura das referências extensas foi truncada pelo ambiente, portanto não se afirma leitura integral de todas as referências.
 - GitHub consultado: nenhum repositório DataGuard acessível; nenhuma publicação.
+
+- Verificação final do pacote encontrou referência residual ao módulo externo após formatação do HTML. Teste de distribuição falhou antes da correção do gerador; nova suíte 35/35, hashes CSP e sintaxe JavaScript incorporado conferidos.

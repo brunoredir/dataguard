@@ -18,7 +18,7 @@ for (const name of modules) {
     script += `const module_${name} = (() => {\n${code}\nreturn {${exports.join(',')}};\n})();\n`;
 }
 const css = read('assets/styles.css'), favicon = 'data:image/svg+xml;base64,' + Buffer.from(read('assets/favicon.svg')).toString('base64'), hash = s => createHash('sha256').update(s).digest('base64');
-let html = read('index.html').replace("script-src 'self'; style-src 'self';", `script-src 'sha256-${hash(script)}'; style-src 'sha256-${hash(css)}';`).replaceAll('assets/favicon.svg', favicon).replace('<link rel="stylesheet" href="assets/styles.css">', () => `<style>${css}</style>`).replace('<script type="module" src="src/app.mjs"></script>', '').replace('</body>', () => `<script>${script}</script></body>`);
+let html = read('index.html').replace("script-src 'self'; style-src 'self';", `script-src 'sha256-${hash(script)}'; style-src 'sha256-${hash(css)}';`).replaceAll('assets/favicon.svg', favicon).replace('<link rel="stylesheet" href="assets/styles.css">', () => `<style>${css}</style>`).replace(/<script type="module" src="src\/app\.mjs">\s*<\/script>/, '').replace('</body>', () => `<script>${script}</script></body>`);
 const out = process.argv[2] || resolve(root, 'DataGuard-offline.html');
 writeFileSync(out, html);
 console.log(out);

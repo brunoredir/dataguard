@@ -11,9 +11,10 @@
 ### Corrigido
 - Limpeza de sessão remove dados também do DOM, filtros e controles de mapeamento.
 - Prévia disponível ao revisitar mapeamento da demonstração.
+- Gerador offline aceita quebra de linha na tag de módulo, removendo a referência externa.
 
 ### Verificação
-- 34 testes Node aprovados, incluindo integração do controlador em DOM simulado; 10 pares de cores com contraste >= 4,5:1; regras CSS conferidas em 1440, 1024, 768 e 390 px.
+- 35 testes Node aprovados, incluindo integração do controlador em DOM simulado; 10 pares de cores com contraste >= 4,5:1; regras CSS conferidas em 1440, 1024, 768 e 390 px.
 - Chromium bloqueado por política administrativa; sem verificação visual, teclado real ou downloads reais. GATE: NOT RUN.
 - Branch local `feat/saas-interface`; sem publicação remota ou revisão independente.
 
