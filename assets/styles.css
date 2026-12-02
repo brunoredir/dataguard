@@ -150,3 +150,6 @@ footer{max-width:1440px;margin:auto;padding:var(--s3) var(--s6);color:var(--mute
 
 @media(max-width:860px){.category-panel #rule-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.category-panel #rule-bars{grid-template-columns:1fr}}
+
+/* Mirror the focus of the clipped native input on its visible label. */
+#drop:focus-within .file-label{outline:3px solid #347fc3;outline-offset:3px}

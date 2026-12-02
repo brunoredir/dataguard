@@ -41,3 +41,8 @@ test('adverse payload rendered as escaped report and neutralized CSV',()=>{
  const p='<svg onload="alert(1)">'; const r={...row(1,null,0),raw:p,rawValue:'=1+1',errors:['bad'],invalidErrors:['bad']};const a=audit([r],GENERIC_CONFIG);
  const html=toReportHtml(a,[r],{sourceName:p,unit:p});assert.ok(!html.includes(p));assert.ok(html.includes('&lt;svg'));assert.ok(toCsv(a,[r]).includes("'=1+1"));
 });
+
+test('QA07: overflow of difference between finite values still flags abrupt variation',()=>{
+ const a=audit([row(1,-1e308,0),row(2,1e308,1000)],{...GENERIC_CONFIG,jumpUp:1});
+ const f=a.findings.find(f=>f.rule==='JUMP_UP');assert.ok(f);assert.equal(f.kind,'review');assert.ok(typeof f.observed==='string'||Number.isFinite(f.observed));
+});

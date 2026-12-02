@@ -1,7 +1,7 @@
 export const GENERIC_CONFIG = Object.freeze({ min: null, max: null, jumpUp: null, jumpDown: null, gapSeconds: null, flatSeconds: null, flatTolerance: 0, resetDaily: false, invalid: true, missing: true, duplicate: true, order: true, outlierFactor: null });
 export const RULES = { INVALID: 'Registro inválido', MISSING: 'Campo obrigatório vazio', RANGE_LOW: 'Abaixo do mínimo', RANGE_HIGH: 'Acima do máximo', DUPLICATE: 'Registro duplicado', OUT_OF_ORDER: 'Fora de ordem cronológica', JUMP_UP: 'Aumento abrupto', JUMP_DOWN: 'Redução abrupta', GAP: 'Possível lacuna temporal', FLAT: 'Valor estagnado', OUTLIER: 'Valor estatisticamente atípico' };
 export const SEVERITIES = { critical: 'Crítica', high: 'Alta', medium: 'Média', low: 'Baixa' };
-const rank = Object.keys(SEVERITIES), eps = (a, b) => 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)), gt = (a, b) => a - b > eps(a, b), valid = r => r.errors.length === 0 && Number.isFinite(r.value) && Number.isFinite(r.timestampMs), day = t => Math.floor(t / 86400000);
+const rank = Object.keys(SEVERITIES), eps = (a, b) => 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)), gt = (a, b) => a === Infinity && Number.isFinite(b) || (Number.isFinite(a) && Number.isFinite(b) && a - b > eps(a, b)), valid = r => r.errors.length === 0 && Number.isFinite(r.value) && Number.isFinite(r.timestampMs), day = t => Math.floor(t / 86400000);
 export function validateConfig(c) { let e = []; for (const k of ['min', 'max', 'jumpUp', 'jumpDown', 'gapSeconds', 'flatSeconds', 'outlierFactor'])
     if (c[k] != null && (!Number.isFinite(c[k]) || (!['min', 'max'].includes(k) && c[k] <= 0)))
         e.push(`Parâmetro inválido: ${k}`); if (c.min != null && c.max != null && c.min > c.max)
@@ -57,13 +57,13 @@ export function audit(records, config) {
             prev = r;
             continue;
         }
-        let dt = (r.timestampMs - prev.timestampMs) / 1000, delta = r.value - prev.value, gap = c.gapSeconds != null && dt > c.gapSeconds;
+        let dt = (r.timestampMs - prev.timestampMs) / 1000, delta = r.value - prev.value, magnitude = Number.isFinite(delta) ? Math.abs(delta) : 'Acima da faixa numérica representável', gap = c.gapSeconds != null && dt > c.gapSeconds;
         if (gap)
             add(r, 'GAP', 'medium', `Intervalo de ${dt} s, acima de ${c.gapSeconds} s.`, 'Verificar conectividade ou pausa planejada.', c.gapSeconds, prev, dt, 'review');
         if (c.jumpUp != null && gt(delta, c.jumpUp))
-            add(r, 'JUMP_UP', 'high', `Aumento de ${Number(delta.toPrecision(10))} em ${dt} s.`, 'Conferir evento, instrumento e limite.', c.jumpUp, prev, delta, 'review');
+            add(r, 'JUMP_UP', 'high', `Aumento de ${Number.isFinite(delta) ? Number(delta.toPrecision(10)) : magnitude} em ${dt} s.`, 'Conferir evento, instrumento e limite.', c.jumpUp, prev, magnitude, 'review');
         if (c.jumpDown != null && gt(-delta, c.jumpDown))
-            add(r, 'JUMP_DOWN', 'high', `Redução de ${Number((-delta).toPrecision(10))} em ${dt} s.`, 'Conferir reset, retirada ou falha.', c.jumpDown, prev, -delta, 'review');
+            add(r, 'JUMP_DOWN', 'high', `Redução de ${Number.isFinite(delta) ? Number((-delta).toPrecision(10)) : magnitude} em ${dt} s.`, 'Conferir reset, retirada ou falha.', c.jumpDown, prev, magnitude, 'review');
         if (gap || gt(Math.abs(r.value - flat.value), c.flatTolerance)) {
             flat = r;
             flatReported = false;

@@ -21,3 +21,8 @@ test('all static IDs unique and no external resources', () => {
   assert.equal(ids.length,new Set(ids).size);
   assert.doesNotMatch(html, /(?:src|href)="https?:\/\//);
 });
+
+test('QA08: keyboard focus on visually hidden file input is mirrored by visible label',()=>{
+  const css=readFileSync(new URL('../assets/styles.css',import.meta.url),'utf8');
+  assert.match(css,/#drop:focus-within\s+\.file-label\s*\{[^}]*outline:/);
+});

@@ -93,3 +93,13 @@ test('QA06: rule edits cancel an audit scheduled but not yet executed',async()=>
   assert.equal(get('run').disabled,false);
   await nav('reports').click();assert.equal(get('report-content').hidden,true);
 });
+
+test('adverse: drop imports bytes, invalid replacement preserves current audit and original',async()=>{
+  const {get,nav,downloads}=installDOM();await import('../src/app.mjs?qa07');await nav('new').click();
+  const bytes=new TextEncoder().encode('\uFEFFdata;hora;valor\r\n2026-12-02;08:00;0.5\r\n');
+  await get('drop').fire('drop',{dataTransfer:{files:[new File([bytes],'drop.txt')]}});await settle(()=>!get('mapping').hidden);
+  await get('map-next').click();await get('run').click();await settle(()=>!get('results').hidden);assert.equal(get('metric-total').textContent,'1');
+  await get('file').fire('change',{target:{files:[new File([],'vazio.csv')]}});await settle(()=>get('notice').textContent.includes('vazio'));
+  assert.equal(get('metric-total').textContent,'1');assert.equal(get('results').hidden,false);await nav('reports').click();await get('original').click();
+  assert.deepEqual(new Uint8Array(await downloads[0].bytes),bytes);
+});
