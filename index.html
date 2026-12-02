@@ -1,1 +1,571 @@
-<!doctype html><html lang="pt-BR" data-type="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="page-type" content="software"><meta name="site-kind" content="software"><meta name="description" content="Auditoria local de dados temporais."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>DataGuard | Auditoria de dados</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/styles.css"><script type="module" src="src/app.mjs"></script></head><body><a class="skip" href="#main">Ir ao conteúdo</a><aside class="sidebar"><a class="brand" href="#main"><img src="assets/favicon.svg" alt="" width="34" height="34"><span>DataGuard<small>Auditoria de dados</small></span></a><div class="nav-label">ESPAÇO DE TRABALHO</div><nav aria-label="Etapas da auditoria"><button data-step="import" aria-current="step"><span>01</span> Importação</button><button data-step="mapping" disabled><span>02</span> Mapeamento</button><button data-step="rules" disabled><span>03</span> Regras</button><button data-step="results" disabled><span>04</span> Resultados</button></nav><div class="privacy"><span class="status-dot"></span><strong>Processamento local</strong><p>Seus arquivos não são enviados. Os dados ficam apenas nesta sessão.</p></div><small class="version">DataGuard · v0.1.0</small></aside><div class="workspace"><header class="topbar"><span>Auditoria <span class="muted">/</span> <strong id="crumb">Importação</strong></span><button id="reset" class="secondary" disabled>Nova auditoria</button></header><main id="main" tabindex="-1"><div id="notice" role="status" aria-live="polite"></div><section id="import"><div class="heading"><div><span class="eyebrow">ETAPA 01 / 04</span><h1>Auditoria de dados temporais</h1><p>Transforme dados em confiança. Importe uma série de registros e investigue inconsistências com regras transparentes.</p></div></div><div class="import-grid"><article class="panel"><h2>Importar arquivo</h2><p class="muted">CSV, TXT ou LOG · UTF-8 · até 5 MiB e 50 mil registros.</p><div id="drop" class="drop"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M12 5h11l9 9v20H8V5h4m11 0v10h9M20 29V18m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><strong>Arraste seu arquivo até aqui</strong><span class="muted">ou escolha um arquivo do dispositivo</span><label class="button primary file-label" for="file">Selecionar arquivo</label><input type="file" id="file" accept=".csv,.txt,.log" class="visually-hidden"></div><p id="source-info" class="muted"></p><details><summary>Formatos compatíveis</summary><p>CSV com ponto e vírgula, vírgula, tabulação ou barra vertical. TXT/LOG podem usar a mesma estrutura ou o formato simples:</p><code>2026-12-02 08:00:00 0.25</code><p>Data brasileira ou ISO, decimal com ponto ou vírgula, sem unidade no valor.</p></details></article><article class="panel demo-card"><div class="demo-mark" aria-hidden="true"><svg viewBox="0 0 100 52" fill="none"><path d="M2 44H98M2 24H98M2 4H98" stroke="#d9e1ea" stroke-dasharray="3 4"/><path d="M2 43L19 39L34 32L48 35L62 9L76 37L98 26" stroke="#145b9d" stroke-width="2.5"/><circle cx="62" cy="9" r="4" fill="#a61b29"/></svg></div><span class="eyebrow">AMOSTRA FICTÍCIA</span><h2>Conheça uma auditoria</h2><p>Explore registros de pesagens com falhas simuladas. As regras e os dados já estão configurados para demonstrar o fluxo.</p><button id="demo" class="secondary">Testar demonstração <span aria-hidden="true">→</span></button></article></div></section><section id="mapping" hidden><div class="heading"><div><span class="eyebrow">ETAPA 02 / 04</span><h1>Mapeamento de registros</h1><p>Confirme a estrutura e selecione as colunas que representam a série temporal.</p></div><button class="secondary" data-go="import">Voltar</button></div><article class="panel"><h2>Estrutura do arquivo</h2><div class="form-grid"><label>Formato<select id="format"><option value="delimited">Tabela delimitada</option><option value="simple-log">Log simples</option></select></label><label>Separador<select id="delimiter"><option value="">Selecione</option><option value=";">Ponto e vírgula (;)</option><option value=",">Vírgula (,)</option><option value="tab">Tabulação</option><option value="|">Barra vertical (|)</option></select></label><label class="check"><input type="checkbox" id="header" checked> Primeira linha é cabeçalho</label></div><p id="preview-info" class="muted"></p><div class="table-wrap"><table id="preview"></table></div></article><article class="panel"><h2>Colunas da série</h2><div class="form-grid"><label>Estrutura temporal<select id="mode"><option value="split">Data e hora separadas</option><option value="combined">Data e hora na mesma coluna</option></select></label><label id="date-label">Coluna de data<select id="date-col"></select></label><label id="time-label">Coluna de hora<select id="time-col"></select></label><label id="timestamp-label" hidden>Coluna de data/hora<select id="timestamp-col"></select></label><label>Coluna de valor<select id="value-col"></select></label><label>Formato de data<select id="date-format"><option value="br">DD/MM/AAAA</option><option value="iso">AAAA-MM-DD</option></select></label><label>Separador decimal<select id="decimal"><option value=",">Vírgula (0,25)</option><option value=".">Ponto (0.25)</option></select></label><label>Unidade (opcional)<input id="unit" maxlength="24" placeholder="Ex.: kg, °C"></label></div><div class="actions"><button class="primary" id="map-next">Confirmar mapeamento</button></div></article></section><section id="rules" hidden><div class="heading"><div><span class="eyebrow">ETAPA 03 / 04</span><h1>Regras de auditoria</h1><p>Defina os critérios de análise. Indícios devem ser confirmados com o contexto operacional.</p></div><button class="secondary" data-go="mapping">Voltar</button></div><article class="panel"><div class="panel-head"><div><h2>Configuração</h2><p class="muted">Habilite apenas regras adequadas à sua série.</p></div><button class="secondary" id="preset">Aplicar preset de pesagens</button></div><div id="rule-list"></div><label class="check day-check"><input type="checkbox" id="daily"> Reiniciar comparações a cada dia civil</label><div class="actions"><button class="primary" id="run">Executar auditoria</button></div></article></section><section id="results" hidden><div class="heading"><div><span class="eyebrow">ETAPA 04 / 04</span><h1>Resultados da auditoria</h1><p id="result-meta"></p></div><div class="heading-actions"><button class="secondary" data-go="rules">Editar regras</button><button class="primary" id="export-html">Exportar relatório</button></div></div><div id="metrics" class="metrics"><article class="metric"><span>Registros analisados</span><strong id="metric-total">—</strong><small>Linhas de dados</small></article><article class="metric"><span>Registros sinalizados</span><strong id="metric-flagged">—</strong><small id="metric-occurrences">—</small><small>Ocorrências encontradas</small></article><article class="metric"><span>Sem inconsistências</span><strong id="metric-clean">—</strong><small id="metric-percent">—</small></article><article class="metric critical"><span>Ocorrências críticas</span><strong id="metric-critical">—</strong><small>Prioridade de revisão</small></article></div><p class="muted coverage" id="coverage"></p><div class="dashboard-grid"><article class="panel chart-panel"><div class="panel-head"><div><h2>Série temporal</h2><p id="chart-meta" class="muted"></p></div><label class="small-label">Intervalo<select id="range"><option value="all">Série inteira</option><option value="first">Primeira metade</option><option value="last">Segunda metade</option></select></label></div><div id="chart"></div><div class="legend"><span><i class="legend-line"></i> Valores registrados</span><span><i class="legend-point"></i> Registros sinalizados</span></div></article><article class="panel distribution"><h2>Por gravidade</h2><div id="severity-bars"></div><h2 class="subheading">Por categoria</h2><div id="rule-bars"></div></article></div><article class="panel"><div class="panel-head"><div><h2>Ocorrências identificadas</h2><p id="filter-count" class="muted"></p></div><div class="heading-actions"><label class="small-label">Escopo CSV<select id="csv-scope"><option value="all">Todas</option><option value="filtered">Filtradas</option></select></label><button id="export-csv" class="secondary">Exportar CSV</button><button id="original" class="secondary">Baixar original</button></div></div><div class="filters"><label>Gravidade<select id="filter-severity"><option value="">Todas</option></select></label><label>Regra<select id="filter-rule"><option value="">Todas</option></select></label><label>Natureza<select id="filter-kind"><option value="">Todas</option><option value="objective">Violação objetiva</option><option value="review">Revisão humana</option></select></label><label>Busca<input id="search" placeholder="Linha, regra ou evidência"></label><button id="clear-filter" class="secondary">Limpar filtros</button></div><div class="table-wrap"><table><thead><tr><th>Linha</th><th>Data / hora</th><th>Valor</th><th>Ocorrência</th><th>Gravidade</th><th>Natureza</th><th>Evidência</th></tr></thead><tbody id="occ-body"></tbody></table></div><div class="pagination"><button class="secondary" id="prev">Anterior</button><span id="page-info"></span><button class="secondary" id="next">Próxima</button></div><div id="detail" class="detail" tabindex="-1" hidden></div></article><p class="muted">Uma linha pode apresentar várias ocorrências. A ausência de sinalização não garante a exatidão dos dados. Nenhum registro original é alterado.</p></section></main><footer>DataGuard · Auditoria local de dados temporais</footer></div><noscript>Ative JavaScript para usar o DataGuard.</noscript></body></html>
+<!doctype html>
+<html lang="pt-BR" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14263e">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Auditoria local de dados temporais.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DataGuard | Auditoria de dados</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="module" src="src/app.mjs">
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir ao conteúdo</a>
+<aside class="sidebar">
+<div class="brand">
+<img src="assets/favicon.svg" alt="" width="38" height="38">
+<span>DataGuard<small>Auditoria de dados</small>
+</span>
+</div>
+<div class="nav-label">Espaço de trabalho</div>
+<nav aria-label="Navegação principal">
+<button type="button" data-view="overview" aria-current="page">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+</svg>
+<span>Visão geral</span>
+</button>
+<button type="button" data-view="new">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 5v14M5 12h14"/>
+<rect x="3" y="3" width="18" height="18" rx="3"/>
+</svg>
+<span>Nova auditoria</span>
+</button>
+<button type="button" data-view="anomalies">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10.3 4.2 2.8 18a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L13.7 4.2a2 2 0 0 0-3.4 0Z"/>
+<path d="M12 9v4m0 3h.01"/>
+</svg>
+<span>Anomalias</span>
+</button>
+<button type="button" data-view="reports">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/>
+</svg>
+<span>Relatórios</span>
+</button>
+<button type="button" data-view="demo">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="m10 8 6 4-6 4Z"/>
+</svg>
+<span>Demonstração</span>
+</button>
+</nav>
+<div class="privacy">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="10" width="14" height="11" rx="2"/>
+<path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+</svg>
+<div>
+<strong>Processamento local</strong>
+<p>Os dados permanecem no navegador, nesta sessão.</p>
+</div>
+</div>
+<small class="version">Versão 0.2.0</small>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<div class="breadcrumb">
+<span>Espaço de trabalho</span>
+<span aria-hidden="true">/</span>
+<strong id="crumb">Visão geral</strong>
+</div>
+<div class="top-actions">
+<span class="local-state">
+<i class="status-dot">
+</i> Local</span>
+<button id="reset" class="secondary" disabled>Limpar sessão</button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div id="notice" role="status" aria-live="polite">
+</div>
+<section id="overview">
+<div class="heading">
+<div>
+<h1>Visão geral</h1>
+<p>Auditoria de dados temporais</p>
+</div>
+</div>
+<div class="welcome">
+<div class="welcome-copy">
+<span class="eyebrow">DataGuard</span>
+<h2>Transforme dados em confiança.</h2>
+<p>Identifique inconsistências em registros de equipamentos, investigue evidências e exporte relatórios, sem alterar os dados originais.</p>
+<div class="heading-actions">
+<button id="demo" class="primary">Testar demonstração</button>
+<button class="secondary" data-go="import">Importar arquivo</button>
+</div>
+<p class="quiet">CSV, TXT e LOG · até 50 mil registros por arquivo</p>
+</div>
+<div class="welcome-diagram" aria-hidden="true">
+<div class="diagram-title">Fluxo da auditoria</div>
+<div class="diagram-step">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>
+</svg>
+<span>
+<strong>1. Importar registros</strong>
+<small>Selecione um arquivo local</small>
+</span>
+</div>
+<div class="diagram-step">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 5v14M5 12h14"/>
+<rect x="3" y="3" width="18" height="18" rx="3"/>
+</svg>
+<span>
+<strong>2. Configurar regras</strong>
+<small>Defina os critérios de análise</small>
+</span>
+</div>
+<div class="diagram-step">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10.3 4.2 2.8 18a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L13.7 4.2a2 2 0 0 0-3.4 0Z"/>
+<path d="M12 9v4m0 3h.01"/>
+</svg>
+<span>
+<strong>3. Investigar ocorrências</strong>
+<small>Confira as evidências</small>
+</span>
+</div>
+<div class="diagram-step">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/>
+</svg>
+<span>
+<strong>4. Exportar relatório</strong>
+<small>Documente os resultados</small>
+</span>
+</div>
+</div>
+</div>
+<article class="panel empty-panel">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+</svg>
+<div>
+<h2>Nenhuma auditoria nesta sessão</h2>
+<p>Os indicadores e gráficos serão exibidos após a execução de uma auditoria.</p>
+</div>
+</article>
+</section>
+<div id="workflow" class="workflow" hidden>
+<nav aria-label="Etapas da auditoria">
+<button data-step="import">
+<span>1</span> Importação</button>
+<button data-step="mapping" disabled>
+<span>2</span> Mapeamento</button>
+<button data-step="rules" disabled>
+<span>3</span> Regras</button>
+<button data-step="results" disabled>
+<span>4</span> Resultados</button>
+</nav>
+</div>
+<section id="import" hidden>
+<div class="heading">
+<div>
+<span class="eyebrow">Etapa 1 de 4</span>
+<h1>Nova auditoria</h1>
+<p>Selecione um arquivo de registros para iniciar a análise.</p>
+</div>
+</div>
+<div class="import-grid">
+<article class="panel">
+<h2>Importar arquivo</h2>
+<p class="muted">CSV, TXT ou LOG · UTF-8 · até 5 MiB e 50 mil registros.</p>
+<div id="drop" class="drop">
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+<path d="M12 5h11l9 9v20H8V5h4m11 0v10h9M20 29V18m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<strong>Arraste seu arquivo até aqui</strong>
+<span class="muted">ou escolha um arquivo do dispositivo</span>
+<label class="button primary file-label" for="file">Selecionar arquivo</label>
+<input type="file" id="file" accept=".csv,.txt,.log" class="visually-hidden">
+</div>
+<p id="source-info" class="muted">
+</p>
+<details>
+<summary>Formatos compatíveis</summary>
+<p>CSV com ponto e vírgula, vírgula, tabulação ou barra vertical. TXT/LOG podem usar a mesma estrutura ou o formato simples:</p>
+<code>2026-12-02 08:00:00 0.25</code>
+<p>Data brasileira ou ISO, decimal com ponto ou vírgula, sem unidade no valor.</p>
+</details>
+</article>
+<article class="panel demo-card">
+<div class="demo-mark" aria-hidden="true">
+<svg viewBox="0 0 100 52" fill="none">
+<path d="M2 44H98M2 24H98M2 4H98" stroke="#d9e1ea" stroke-dasharray="3 4"/>
+<path d="M2 43L19 39L34 32L48 35L62 9L76 37L98 26" stroke="#145b9d" stroke-width="2.5"/>
+<circle cx="62" cy="9" r="4" fill="#a61b29"/>
+</svg>
+</div>
+<span class="eyebrow">Dados fictícios</span>
+<h2>Conheça uma auditoria</h2>
+<p>Explore registros de pesagens com falhas simuladas. As regras e os dados já estão configurados para demonstrar o fluxo.</p>
+<button data-demo class="secondary">Testar demonstração</button>
+</article>
+</div>
+</section>
+<section id="mapping" hidden>
+<div class="heading">
+<div>
+<span class="eyebrow">Etapa 2 de 4</span>
+<h1>Mapeamento de registros</h1>
+<p>Confirme a estrutura e selecione as colunas que representam a série temporal.</p>
+</div>
+<button class="secondary" data-go="import">Voltar</button>
+</div>
+<article class="panel">
+<h2>Estrutura do arquivo</h2>
+<div class="form-grid">
+<label>Formato<select id="format">
+<option value="delimited">Tabela delimitada</option>
+<option value="simple-log">Log simples</option>
+</select>
+</label>
+<label>Separador<select id="delimiter">
+<option value="">Selecione</option>
+<option value=";">Ponto e vírgula (;)</option>
+<option value=",">Vírgula (,)</option>
+<option value="tab">Tabulação</option>
+<option value="|">Barra vertical (|)</option>
+</select>
+</label>
+<label class="check">
+<input type="checkbox" id="header" checked> Primeira linha é cabeçalho</label>
+</div>
+<p id="preview-info" class="muted">
+</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Prévia do arquivo, rolável horizontalmente">
+<table id="preview">
+</table>
+</div>
+</article>
+<article class="panel">
+<h2>Colunas da série</h2>
+<div class="form-grid">
+<label>Estrutura temporal<select id="mode">
+<option value="split">Data e hora separadas</option>
+<option value="combined">Data e hora na mesma coluna</option>
+</select>
+</label>
+<label id="date-label">Coluna de data<select id="date-col">
+</select>
+</label>
+<label id="time-label">Coluna de hora<select id="time-col">
+</select>
+</label>
+<label id="timestamp-label" hidden>Coluna de data/hora<select id="timestamp-col">
+</select>
+</label>
+<label>Coluna de valor<select id="value-col">
+</select>
+</label>
+<label>Formato de data<select id="date-format">
+<option value="br">DD/MM/AAAA</option>
+<option value="iso">AAAA-MM-DD</option>
+</select>
+</label>
+<label>Separador decimal<select id="decimal">
+<option value=",">Vírgula (0,25)</option>
+<option value=".">Ponto (0.25)</option>
+</select>
+</label>
+<label>Unidade (opcional)<input id="unit" maxlength="24" placeholder="Ex.: kg, °C">
+</label>
+</div>
+<div class="actions">
+<button class="primary" id="map-next">Confirmar mapeamento</button>
+</div>
+</article>
+</section>
+<section id="rules" hidden>
+<div class="heading">
+<div>
+<span class="eyebrow">Etapa 3 de 4</span>
+<h1>Regras de auditoria</h1>
+<p>Defina os critérios de análise. Indícios devem ser confirmados com o contexto operacional.</p>
+</div>
+<button class="secondary" data-go="mapping">Voltar</button>
+</div>
+<article class="panel">
+<div class="panel-head">
+<div>
+<h2>Configuração</h2>
+<p class="muted">Habilite apenas regras adequadas à sua série.</p>
+</div>
+<button class="secondary" id="preset">Aplicar preset de pesagens</button>
+</div>
+<div id="rule-list">
+</div>
+<label class="check day-check">
+<input type="checkbox" id="daily"> Reiniciar comparações a cada dia civil</label>
+<div class="actions">
+<button class="primary" id="run">Executar auditoria</button>
+</div>
+</article>
+</section>
+<section id="results" hidden>
+<div class="heading">
+<div>
+<span id="result-state" class="state-label">Auditoria concluída</span>
+<h1 id="result-title">Visão geral</h1>
+<p id="result-meta">
+</p>
+</div>
+<div class="heading-actions">
+<button class="secondary" data-go="rules">Editar regras</button>
+<button class="primary" data-go="reports">Exportar relatório</button>
+</div>
+</div>
+<div id="result-summary">
+<div id="metrics" class="metrics">
+<article class="metric">
+<span>Registros analisados</span>
+<strong id="metric-total">—</strong>
+<small>Linhas de dados</small>
+</article>
+<article class="metric">
+<span>Registros sinalizados</span>
+<strong id="metric-flagged">—</strong>
+<small>
+<b id="metric-occurrences">—</b> ocorrências</small>
+</article>
+<article class="metric">
+<span>Sem inconsistências</span>
+<strong id="metric-clean">—</strong>
+<small id="metric-percent">—</small>
+</article>
+<article class="metric critical">
+<span>Ocorrências críticas</span>
+<strong id="metric-critical">—</strong>
+<small>Prioridade de revisão</small>
+</article>
+</div>
+<p class="muted coverage" id="coverage">
+</p>
+<div class="dashboard-grid">
+<article class="panel chart-panel">
+<div class="panel-head">
+<div>
+<h2>Série temporal</h2>
+<p id="chart-meta" class="muted">
+</p>
+</div>
+<label class="small-label">Intervalo<select id="range">
+<option value="all">Série inteira</option>
+<option value="first">Primeira metade</option>
+<option value="last">Segunda metade</option>
+</select>
+</label>
+</div>
+<div id="chart" tabindex="0" role="region" aria-label="Gráfico temporal de medições">
+</div>
+<div class="legend">
+<span>
+<i class="legend-line">
+</i> Valores registrados</span>
+<span>
+<i class="legend-point"></i><i class="legend-point high-point"></i><i class="legend-point medium-point"></i><i class="legend-point low-point"></i> Registros sinalizados</span>
+</div>
+</article>
+<article class="panel distribution">
+<h2>Ocorrências por gravidade</h2>
+<div id="severity-bars">
+</div>
+</article>
+</div>
+<article class="panel category-panel">
+<h2>Ocorrências por categoria</h2>
+<div id="rule-bars"></div>
+</article>
+</div>
+<article class="panel occurrences">
+<div class="panel-head">
+<div>
+<h2>Ocorrências identificadas</h2>
+<p id="filter-count" class="muted">
+</p>
+</div>
+<button class="secondary" id="inspect-all" data-go="anomalies">Ver anomalias</button>
+</div>
+<div class="filters">
+<label>Gravidade<select id="filter-severity">
+<option value="">Todas</option>
+</select>
+</label>
+<label>Regra<select id="filter-rule">
+<option value="">Todas</option>
+</select>
+</label>
+<label>Natureza<select id="filter-kind">
+<option value="">Todas</option>
+<option value="objective">Violação objetiva</option>
+<option value="review">Revisão humana</option>
+</select>
+</label>
+<label>Busca<input id="search" placeholder="Linha, regra ou evidência">
+</label>
+<button id="clear-filter" class="secondary">Limpar filtros</button>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de ocorrências, rolável horizontalmente">
+<table>
+<thead>
+<tr>
+<th>Linha</th>
+<th>Data / hora</th>
+<th>Valor</th>
+<th>Ocorrência</th>
+<th>Gravidade</th>
+<th>Natureza</th>
+<th>Evidência</th>
+</tr>
+</thead>
+<tbody id="occ-body">
+</tbody>
+</table>
+</div>
+<div class="pagination">
+<button class="secondary" id="prev">Anterior</button>
+<span id="page-info">
+</span>
+<button class="secondary" id="next">Próxima</button>
+</div>
+<div id="detail" class="detail" tabindex="-1" hidden>
+</div>
+</article>
+<p class="muted">Uma linha pode apresentar várias ocorrências. A ausência de sinalização não garante a exatidão dos dados. Nenhum registro original é alterado.</p>
+</section>
+<section id="empty-results" hidden>
+<div class="heading">
+<div>
+<h1>Anomalias</h1>
+<p>Investigue as ocorrências sinalizadas pelas regras de auditoria.</p>
+</div>
+</div>
+<article class="panel empty-panel">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10.3 4.2 2.8 18a1.5 1.5 0 0 0 1.3 2h15.8a1.5 1.5 0 0 0 1.3-2L13.7 4.2a2 2 0 0 0-3.4 0Z"/>
+<path d="M12 9v4m0 3h.01"/>
+</svg>
+<div>
+<h2>Nenhuma auditoria disponível</h2>
+<p>Execute uma auditoria para investigar os registros suspeitos.</p>
+<button class="primary" data-go="import">Iniciar auditoria</button>
+</div>
+</article>
+</section>
+<section id="reports" hidden>
+<div class="heading">
+<div>
+<h1>Relatórios</h1>
+<p>Exporte evidências e resultados da auditoria atual.</p>
+</div>
+</div>
+<article id="report-empty" class="panel empty-panel">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/>
+</svg>
+<div>
+<h2>Nenhum relatório disponível</h2>
+<p>Execute uma auditoria antes de exportar os resultados.</p>
+<button class="primary" data-go="import">Iniciar auditoria</button>
+</div>
+</article>
+<div id="report-content" hidden>
+<article class="panel report-summary">
+<span class="state-label">Auditoria concluída</span>
+<h2>Resumo da auditoria</h2>
+<p id="report-meta">
+</p>
+<p id="report-stats" class="muted">
+</p>
+</article>
+<div class="export-grid">
+<article class="panel">
+<div class="export-icon">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z M14 2v6h6M8 13h8m-8 4h8"/>
+</svg>
+</div>
+<h2>Relatório completo</h2>
+<p>Documento HTML com indicadores, regras e evidências. Abra no navegador para imprimir ou salvar como PDF.</p>
+<button id="export-html" class="primary">Baixar relatório HTML</button>
+</article>
+<article class="panel">
+<div class="export-icon">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="3" width="7" height="7" rx="1"/>
+<rect x="14" y="3" width="7" height="7" rx="1"/>
+<rect x="3" y="14" width="7" height="7" rx="1"/>
+<rect x="14" y="14" width="7" height="7" rx="1"/>
+</svg>
+</div>
+<h2>Planilha de ocorrências</h2>
+<p>Arquivo CSV compatível com planilhas. Escolha o escopo da exportação.</p>
+<label>Escopo CSV<select id="csv-scope">
+<option value="all">Todas as ocorrências</option>
+<option value="filtered">Ocorrências filtradas</option>
+</select>
+</label>
+<button id="export-csv" class="secondary">Exportar CSV</button>
+</article>
+<article class="panel">
+<div class="export-icon">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="10" width="14" height="11" rx="2"/>
+<path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>
+</svg>
+</div>
+<h2>Arquivo original</h2>
+<p>Baixe uma cópia dos dados de entrada, sem qualquer modificação.</p>
+<button id="original" class="secondary">Baixar original</button>
+</article>
+</div>
+</div>
+</section>
+<section id="demo-view" hidden>
+<div class="heading">
+<div>
+<h1>Demonstração</h1>
+<p>Teste a auditoria com dados fictícios de pesagens.</p>
+</div>
+</div>
+<article class="panel demo-explain">
+<div class="demo-intro">
+<span class="eyebrow">Ambiente de demonstração</span>
+<h2>Monitoramento de pesagens</h2>
+<p>Uma série sintética contém leituras normais e inconsistências inseridas de propósito. As regras já estão configuradas. Nenhum dado de empresa real é usado.</p>
+<button data-demo class="primary">Testar demonstração</button>
+</div>
+<div class="demo-checks">
+<h3>O que investigar</h3>
+<ul>
+<li>Variações abruptas e limites excedidos</li>
+<li>Duplicidades e lacunas temporais</li>
+<li>Valores estagnados e registros inválidos</li>
+</ul>
+<p class="muted">Os indicadores serão calculados ao executar a demonstração.</p>
+</div>
+</article>
+</section>
+</main>
+<footer>DataGuard · Auditoria local de dados temporais</footer>
+</div>
+<noscript>Ative JavaScript para usar o DataGuard.</noscript>
+</body>
+</html>

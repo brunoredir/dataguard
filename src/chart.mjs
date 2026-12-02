@@ -32,12 +32,12 @@ function svgEl(tag, attrs = {}, content) { const e = document.createElementNS(NS
 export function renderChart(container, series, { onSelect = () => { }, range = null } = {}) { container.replaceChildren(); if (!series.domain) {
     container.textContent = 'Nenhum registro válido para exibir no gráfico.';
     return;
-} const d = series.domain, w = 800, h = 260, l = 65, r = 22, t = 16, b = 43, start = range?.start ?? d.start, end = range?.end ?? d.end, x = v => l + (v - start) / Math.max(1, end - start) * (w - l - r), y = v => t + (d.max - v) / (d.max - d.min) * (h - t - b), svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, role: 'group', 'aria-label': 'Série temporal de valores, pontos suspeitos selecionáveis' }); let clip = svgEl('clipPath', { id: 'plotclip' }); clip.append(svgEl('rect', { x: l, y: t, width: w - l - r, height: h - t - b })); svg.append(clip); for (let i = 0; i <= 4; i++) {
+} const d = series.domain, w = Math.max(300, Math.min(800, container.clientWidth || 800)), h = 260, l = w < 500 ? 52 : 65, r = 16, t = 16, b = 43, start = range?.start ?? d.start, end = range?.end ?? d.end, x = v => l + (v - start) / Math.max(1, end - start) * (w - l - r), y = v => t + (d.max - v) / (d.max - d.min) * (h - t - b), svg = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, role: 'group', 'aria-label': 'Série temporal de valores, pontos suspeitos selecionáveis' }); let clip = svgEl('clipPath', { id: 'plotclip' }); clip.append(svgEl('rect', { x: l, y: t, width: w - l - r, height: h - t - b })); svg.append(clip); for (let i = 0; i <= 4; i++) {
     let v = d.min + (d.max - d.min) * i / 4, yy = y(v);
     svg.append(svgEl('line', { x1: l, x2: w - r, y1: yy, y2: yy, stroke: '#d9e1ea', 'stroke-dasharray': '3 4' }), svgEl('text', { x: l - 9, y: yy + 4, 'text-anchor': 'end', fill: '#475569', 'font-size': 12 }, Number(v.toPrecision(4)).toLocaleString('pt-BR')));
-} for (let i = 0; i <= 4; i++) {
-    let v = start + (end - start) * i / 4;
-    svg.append(svgEl('text', { x: x(v), y: h - 14, 'text-anchor': i === 0 ? 'start' : i === 4 ? 'end' : 'middle', fill: '#475569', 'font-size': 12 }, (end - start >= 86400000 ? formatTimestamp(v).slice(5, 10) + ' ' + formatTimestamp(v).slice(11, 16) : formatTimestamp(v).slice(11, 19))));
+} const ticks = w < 500 ? 2 : 4; for (let i = 0; i <= ticks; i++) {
+    let v = start + (end - start) * i / ticks;
+    svg.append(svgEl('text', { x: x(v), y: h - 14, 'text-anchor': i === 0 ? 'start' : i === ticks ? 'end' : 'middle', fill: '#475569', 'font-size': 12 }, (end - start >= 86400000 ? formatTimestamp(v).slice(5, 10) + ' ' + formatTimestamp(v).slice(11, 16) : formatTimestamp(v).slice(11, 19))));
 } const plot = svgEl('g', { 'clip-path': 'url(#plotclip)' }), map = new Map(series.points.map(p => [p.id, p])); for (const segment of series.segments) {
     let ps = segment.map(id => map.get(id)).filter(Boolean);
     if (ps.length === 1) {

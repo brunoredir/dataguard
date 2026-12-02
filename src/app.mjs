@@ -9,17 +9,42 @@ const $ = id => document.getElementById(id), el = (tag, text, cls) => { const e 
     e.className = cls; return e; }, num = n => n == null ? '—' : Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 6 }), time = t => formatTimestamp(t).replace('T', ' ').replace(/\.000$/, '') || '—';
 const defs = [['min', 'Valor abaixo do mínimo', 'Limite inferior permitido', 0], ['max', 'Valor acima do máximo', 'Limite superior permitido', 20], ['jumpUp', 'Aumento abrupto', 'Variação positiva máxima', 1], ['jumpDown', 'Redução abrupta', 'Variação negativa máxima', 1], ['gapSeconds', 'Possível lacuna temporal', 'Intervalo máximo esperado (segundos)', 120], ['flatSeconds', 'Valor estagnado', 'Duração mínima (segundos)', 180], ['outlierFactor', 'Valor estatisticamente atípico', 'Fator IQR (mínimo de 5 instantes; IQR > 0)', 1.5], ['duplicate', 'Registros duplicados', 'Mesmo instante, com valores iguais ou conflitantes', null], ['missing', 'Campos obrigatórios vazios', 'Data, horário ou valor não preenchido', null], ['invalid', 'Valores ou datas inválidos', 'Formato, data, número ou estrutura incompatível', null], ['order', 'Fora de ordem cronológica', 'Horário anterior a uma leitura anterior', null]];
 export function createApp() {
-    let file = null, source = null, mapping = null, records = [], config = { ...GENERIC_CONFIG }, result = null, series = null, isDemo = false, stage = 'import', token = 0, page = 0, filtered = [], selectedIds = null, auditedAt = '';
-    function notice(s = '', error = false) { $('notice').textContent = s; $('notice').classList.toggle('error', error); }
-    function show(s) { stage = s; for (const k of ['import', 'mapping', 'rules', 'results'])
-        $(k).hidden = k !== s; const titles = { import: 'Importação', mapping: 'Mapeamento', rules: 'Regras', results: 'Resultados' }; $('crumb').textContent = titles[s]; for (const b of document.querySelectorAll('[data-step]')) {
-        let k = b.dataset.step;
-        b.disabled = k === 'mapping' ? !file : k === 'rules' ? !mapping : k === 'results' ? !result : false;
-        if (k === s)
-            b.setAttribute('aria-current', 'step');
-        else
-            b.removeAttribute('aria-current');
-    } $('reset').disabled = !file; document.querySelector(`#${s} h1`).setAttribute('tabindex', '-1'); document.querySelector(`#${s} h1`).focus({ preventScroll: true }); window.scrollTo(0, 0); }
+    let file = null, source = null, mapping = null, records = [], config = { ...GENERIC_CONFIG }, result = null, series = null, isDemo = false, stage = 'overview', token = 0, page = 0, filtered = [], selectedIds = null, auditedAt = '';
+    function notice(s = '', error = false) { $('notice').textContent = s; $('notice').classList.toggle('error', error); if (error) { $('notice').setAttribute('tabindex','-1'); $('notice').focus({preventScroll:true}); $('notice').scrollIntoView({block:'nearest'}); } }
+    function show(s) {
+        if (s === 'overview' && result) s = 'results';
+        if (s === 'anomalies' && !result) s = 'empty-results';
+        if (s === 'results' && !result) s = 'overview';
+        stage = s;
+        const section = s === 'anomalies' ? 'results' : s === 'demo' ? 'demo-view' : s;
+        for (const k of ['overview','import','mapping','rules','results','empty-results','reports','demo-view']) $(k).hidden = k !== section;
+        const wizard = ['import','mapping','rules'].includes(s);
+        $('workflow').hidden = !wizard;
+        $('result-summary').hidden = s === 'anomalies';
+        $('inspect-all').hidden = s === 'anomalies';
+        $('result-title').textContent = s === 'anomalies' ? 'Anomalias' : 'Visão geral';
+        $('report-empty').hidden = Boolean(result);
+        $('report-content').hidden = !result;
+        if (result) {
+            $('report-meta').textContent = $('result-meta').textContent;
+            $('report-stats').textContent = `${result.stats.total} registros · ${result.stats.flagged} sinalizados · ${result.stats.findings} ocorrências`;
+        }
+        const view = wizard ? 'new' : s === 'results' ? 'overview' : s === 'empty-results' ? 'anomalies' : s;
+        const titles = {overview:'Visão geral',new:'Nova auditoria',anomalies:'Anomalias',reports:'Relatórios',demo:'Demonstração'};
+        $('crumb').textContent = titles[view];
+        for (const b of document.querySelectorAll('[data-view]')) {
+            if (b.dataset.view === view) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+        }
+        for (const b of document.querySelectorAll('[data-step]')) {
+            const k = b.dataset.step;
+            b.disabled = k === 'mapping' ? !file : k === 'rules' ? !mapping : k === 'results' ? !result : false;
+            if (k === s) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+        }
+        $('reset').disabled = !file;
+        if (s === 'results' && series) draw();
+        const heading = document.querySelector(`#${section} h1`);
+        heading.setAttribute('tabindex','-1'); heading.focus({preventScroll:true}); window.scrollTo(0,0);
+    }
     function invalidate() { result = null; series = null; selectedIds = null; for (const b of document.querySelectorAll('[data-step="results"]'))
         b.disabled = true; }
     function setupRules(c) { config = { ...c }; const list = $('rule-list'); list.replaceChildren(); for (const [key, title, desc, defaultValue] of defs) {
@@ -133,6 +158,7 @@ export function createApp() {
             mapping = { ...DEMO_MAPPING };
             populateColumns();
             $('unit').value = 'kg';
+            preview(); $('map-next').disabled = !source;
             records = normalizeRows(source, mapping);
             await runAudit();
             return;
@@ -209,7 +235,7 @@ export function createApp() {
     } renderChart($('chart'), series, { range, onSelect: (id, ids) => { selectedIds = new Set(ids); $('filter-severity').value = ''; $('filter-rule').value = ''; $('filter-kind').value = ''; $('search').value = ''; page = 0; renderTable(); if (filtered.length)
             detail(filtered[0]); } }); }
     function renderResults() { let s = result.stats; for (const [id, v] of [['total', s.total], ['flagged', s.flagged], ['clean', s.clean], ['occurrences', s.findings], ['critical', s.critical]])
-        $(`metric-${id}`).textContent = String(v); $('metric-percent').textContent = s.cleanPercent === null ? '—' : `${s.cleanPercent.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% dos registros`; $('result-meta').textContent = `${source.name} · ${isDemo ? 'Demonstração — dados fictícios' : 'Arquivo importado'}${result.period ? ' · ' + time(result.period.start) + ' a ' + time(result.period.end) : ''}`; $('coverage').textContent = `${s.valid} registros válidos estruturalmente · ${s.invalid} inválidos ou incompletos. ${records.some(r => r.timestampMs === null) ? 'Há registros sem horário válido; a cobertura temporal pode ser incompleta. ' : ''}Os indicadores consideram as regras habilitadas.`; $('chart-meta').textContent = `${mapping.unit || 'Unidade não definida'} · ${series.unplottable} registros sinalizados sem ponto válido. Pontos agrupados quando necessário.`; bars('severity-bars', Object.entries(SEVERITIES).map(([k, v]) => [k, v, s.bySeverity[k]])); bars('rule-bars', Object.entries(s.byRule).map(([k, v]) => [k, RULES[k], v])); if (!Object.keys(s.byRule).length)
+        $(`metric-${id}`).textContent = num(v); $('metric-percent').textContent = s.cleanPercent === null ? '—' : `${s.cleanPercent.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% dos registros`; $('result-state').textContent = isDemo ? 'Auditoria concluída · dados fictícios' : 'Auditoria concluída'; $('result-meta').textContent = `${source.name} · ${isDemo ? 'Demonstração — dados fictícios' : 'Arquivo importado'}${result.period ? ' · ' + time(result.period.start) + ' a ' + time(result.period.end) : ''}`; $('coverage').textContent = `${s.valid} registros válidos estruturalmente · ${s.invalid} inválidos ou incompletos. ${records.some(r => r.timestampMs === null) ? 'Há registros sem horário válido; a cobertura temporal pode ser incompleta. ' : ''}Os indicadores consideram as regras habilitadas.`; $('chart-meta').textContent = `${mapping.unit || 'Unidade não definida'} · ${series.unplottable} registros sinalizados sem ponto válido. Pontos agrupados quando necessário.`; bars('severity-bars', Object.entries(SEVERITIES).map(([k, v]) => [k, v, s.bySeverity[k]])); bars('rule-bars', Object.entries(s.byRule).map(([k, v]) => [k, RULES[k], v])); if (!Object.keys(s.byRule).length)
         $('rule-bars').textContent = 'Nenhuma ocorrência.'; draw(); renderTable(); }
     function resetFilters() { for (const id of ['filter-severity', 'filter-rule', 'filter-kind', 'search'])
         $(id).value = ''; selectedIds = null; page = 0; }
@@ -254,7 +280,8 @@ export function createApp() {
             else
                 load(e.dataTransfer.files[0]);
         } });
-    $('demo').addEventListener('click', () => load(createDemoFile(), true));
+    for (const b of document.querySelectorAll('#demo,[data-demo]')) b.addEventListener('click', () => load(createDemoFile(), true));
+    for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => { notice(); show(b.dataset.view === 'new' ? 'import' : b.dataset.view); });
     for (const id of ['format', 'delimiter', 'header'])
         $(id).addEventListener('change', reparse);
     $('mode').addEventListener('change', syncMode);
@@ -268,7 +295,13 @@ export function createApp() {
         b.addEventListener('click', () => { let s = b.dataset.step || b.dataset.go; if (s === 'results' && !result)
             return; notice(); show(s); });
     $('reset').addEventListener('click', () => { if (result && !confirm('Limpar a auditoria atual?'))
-        return; token++; file = source = mapping = null; records = []; invalidate(); $('source-info').textContent = ''; notice(); show('import'); });
+        return; token++; file = source = mapping = null; records = []; filtered = []; isDemo = false; auditedAt = ''; invalidate(); resetFilters();
+        for (const id of ['occ-body','preview','chart','detail','severity-bars','rule-bars']) $(id).replaceChildren();
+        for (const id of ['source-info','preview-info','result-meta','chart-meta','coverage','report-meta','report-stats','filter-count','page-info']) $(id).textContent = '';
+        for (const id of ['metric-total','metric-flagged','metric-clean','metric-occurrences','metric-critical','metric-percent']) $(id).textContent = '—';
+        $('detail').hidden = true; $('file').value = ''; $('unit').value = ''; $('map-next').disabled = true;
+        for (const id of ['date-col','time-col','timestamp-col','value-col']) $(id).replaceChildren();
+        setupRules(GENERIC_CONFIG); notice(); show('overview'); });
     for (const id of ['filter-severity', 'filter-rule', 'filter-kind', 'search'])
         $(id).addEventListener(id === 'search' ? 'input' : 'change', () => { selectedIds = null; page = 0; renderTable(); });
     $('clear-filter').addEventListener('click', () => { resetFilters(); renderTable(); });
@@ -281,7 +314,11 @@ export function createApp() {
         downloadBlob(new Blob([toReportHtml(result, records, { sourceName: source.name, unit: mapping.unit, isDemo, auditedAt })], { type: 'text/html;charset=utf-8' }), 'dataguard-relatorio.html'); });
     $('original').addEventListener('click', () => { if (source)
         downloadBlob(new Blob([source.bytes]), source.name); });
+    if (typeof ResizeObserver !== 'undefined') {
+        let lastWidth = 0;
+        new ResizeObserver(() => { const w = $('chart').clientWidth; if (w && w !== lastWidth) { lastWidth = w; draw(); } }).observe($('chart'));
+    }
     setupRules(GENERIC_CONFIG);
-    show('import');
+    show('overview');
 }
 createApp();
