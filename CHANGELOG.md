@@ -1,5 +1,14 @@
 # Changelog — DataGuard
 
+## [0.2.1] — 2026-12-02 — auditoria QA
+
+- Correções de escala SVG para valores constantes grandes e extremos opostos, e de detecção de saltos cuja diferença excede a faixa numérica.
+- Neutralização CSV ampliada para caracteres de controle/formatação Unicode antes de fórmulas e tabulações/quebras.
+- Sugestão decimal considera até 20 valores da coluna sugerida; edição de regras/mapeamento invalida processamento pendente.
+- Foco do seletor de arquivos refletido no rótulo visível.
+- 13 novos testes (48 no total); sete falhas reproduzidas antes das correções. Evidência em TESTES.md e tests/qa-evidence/.
+- Sem homologação visual em navegador: Chromium bloqueado por política administrativa. Sem revisão independente ou publicação.
+
 ## [0.2.0] — 2026-12-02 — interface operacional SaaS
 
 ### Alterado

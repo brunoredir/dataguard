@@ -1,0 +1,15 @@
+Texto principal: 15.61:1
+Texto secundário: 5.82:1
+Ação principal: 6.97:1
+Menu: 12.09:1
+Menu ativo: 9.77:1
+Crítica: 6.41:1
+Alta: 6.56:1
+Média: 6.01:1
+Baixa: 6.76:1
+Sucesso: 6.19:1
+1440px: regras de layout estáticas conferidas; corpo=grid, indicadores=repeat(4,minmax(0,1fr)), gráfico=minmax(0,2.2fr) minmax(238px,1fr)
+1024px: regras de layout estáticas conferidas; corpo=grid, indicadores=repeat(4,minmax(0,1fr)), gráfico=1fr
+768px: regras de layout estáticas conferidas; corpo=block, indicadores=repeat(4,minmax(0,1fr)), gráfico=1fr
+390px: regras de layout estáticas conferidas; corpo=block, indicadores=repeat(2,minmax(0,1fr)), gráfico=1fr
+Estrutura, sintaxe CSS, paleta e regras responsivas: OK (verificação estática)

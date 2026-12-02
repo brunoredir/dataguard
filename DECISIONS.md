@@ -46,3 +46,13 @@ A aprovação cobre SPEC.md e PLAN.md e as propostas acima. Publicação públic
 - Exportações centralizadas em Relatórios, preservando escopo CSV e original. Limpar sessão descarta dados do controlador e da interface.
 - SVG adapta largura e reduz quantidade de rótulos em telas pequenas; sem alterar o modelo do gráfico ou os algoritmos.
 - Revisão visual real pendente por política do Chromium; validação estática e DOM simulado são evidências complementares, não equivalentes.
+
+## Auditoria QA 0.2.1
+
+- Preservar contratos e arquitetura. Corrigir apenas defeitos reproduzidos.
+- Escala gráfica usa domínio real e normalização por magnitude; diferenças acima do limite de Number são sinalizadas como salto, com evidência textual em vez de número infinito. IQR com amplitude não finita continua não aplicável.
+- Sugestão decimal: amostra de até 20 registros da coluna numérica sugerida, sem converter valores; seleção manual continua obrigatória. Se ambos os formatos aparecerem, padrão vírgula, sujeito à confirmação.
+- Invalidar token em qualquer alteração que invalida a auditoria; resultado agendado não pode reaparecer após edição.
+- CSV: prefixar apóstrofo também quando espaços/controles/formatação Unicode precedem um marcador de fórmula ou tabulação/CR/LF. Original permanece intacto.
+- Aplicar foco visível ao rótulo do seletor nativo recortado; checagem de CSS não substitui teclado real.
+- Entrega na branch fix/qa-hardening, sem merge ou push. Gate visual não executado devido à indisponibilidade do kit executável e bloqueio do Chromium; revisão própria, não independente.

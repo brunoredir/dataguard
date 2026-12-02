@@ -4,11 +4,11 @@
 
 Auditoria local de séries temporais: importe registros de equipamentos, configure regras, investigue ocorrências e exporte relatórios. Protótipo para processo seletivo. A demonstração de pesagens é inteiramente fictícia. Nenhuma IA é usada durante o funcionamento.
 
-**Versão 0.2.0 — interface SaaS operacional, núcleo e controlador testados; validação de navegador e publicação pendentes.** Consulte [tests/evidence.md](tests/evidence.md).
+**Versão 0.2.1 — correções de QA, núcleo e controlador testados; validação de navegador e publicação pendentes.** Consulte [TESTES.md](TESTES.md) e [SECURITY.md](SECURITY.md).
 
 ## Como usar
 
-1. Abra a versão distribuída `DataGuard-offline.html` diretamente em um navegador moderno. Se estiver usando o código-fonte modular, execute o servidor local abaixo.
+1. Abra a versão distribuída `DataGuard-v0.2.1.html` diretamente em um navegador moderno. Se estiver usando o código-fonte modular, execute o servidor local abaixo.
 2. Na Visão geral, clique em **Testar demonstração** para auditar a amostra fictícia. Para um arquivo próprio, abra **Nova auditoria** e selecione/arraste um CSV, TXT ou LOG.
 3. Confira o formato e mapeie as colunas de data, hora e valor. Escolha decimal e formato de data.
 4. Habilite regras pertinentes, configure parâmetros e execute a auditoria.
@@ -70,14 +70,14 @@ Sem uploads, telemetria, APIs, persistência ou IA integrada. Dados tratados com
 
 ## Git e publicação
 
-O histórico inclui o planejamento aprovado, commits de implementação, testes, correções e documentação. O trabalho está na branch `feat/mvp`; `main` mantém o planejamento original. Para clonar o bundle distribuído:
+O histórico inclui o planejamento aprovado, commits de implementação, testes, correções e documentação. O trabalho está na branch `fix/qa-hardening`; `main` mantém o planejamento original. Para clonar o bundle distribuído:
 
 ```sh
-git clone -b feat/mvp dataguard-implementacao.bundle DataGuard
+git clone -b fix/qa-hardening dataguard-v0.2.1.bundle DataGuard
 cd DataGuard
 ```
 
-O remoto não foi encontrado pelo conector. Após revisão e autorização, crie um repositório vazio DataGuard, associe o remoto correto, envie `feat/mvp`, revise e integre à main. No GitHub Pages, selecione Settings → Pages → Deploy from a branch → main / (root). O projeto usa caminhos relativos e `.nojekyll`. Nenhum dado real deve ser publicado. Não há URL de produção verificada.
+O remoto não foi encontrado pelo conector. Após revisão e autorização, crie um repositório vazio DataGuard, associe o remoto correto, envie `fix/qa-hardening`, revise e integre à main. No GitHub Pages, selecione Settings → Pages → Deploy from a branch → main / (root). O projeto usa caminhos relativos e `.nojekyll`. Nenhum dado real deve ser publicado. Não há URL de produção verificada.
 
 ## Documentação
 
@@ -86,3 +86,6 @@ O remoto não foi encontrado pelo conector. Após revisão e autorização, crie
 - [DECISIONS.md](DECISIONS.md) — decisões e ajustes de implementação.
 - [CHANGELOG.md](CHANGELOG.md) — histórico de entregas.
 - [tests/evidence.md](tests/evidence.md) — verificação, pendências e limites.
+
+- [TESTES.md](TESTES.md) — auditoria funcional, adversarial e visual.
+- [SECURITY.md](SECURITY.md) — revisão de segurança e limitações.
