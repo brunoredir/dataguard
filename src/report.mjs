@@ -1,7 +1,7 @@
 import { RULES, SEVERITIES } from './audit.mjs';
 import { formatTimestamp } from './normalize.mjs';
 export const escapeHtml = text => String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export function safeCsvCell(value) { let s = String(value ?? ''); if (typeof value === 'string' && (/^[\s\u0000-\u001f\u007f]*[=+\-@]/u.test(s) || /^[ \t]*[\t\r\n]/.test(s)))
+export function safeCsvCell(value) { let s = String(value ?? ''); if (typeof value === 'string' && (/^[\s\p{Cc}\p{Cf}]*[=+\-@]/u.test(s) || /^[\s\p{Cc}\p{Cf}]*[\t\r\n]/u.test(s)))
     s = "'" + s; return '"' + s.replaceAll('"', '""') + '"'; }
 const columns = ['Regra', 'Categoria', 'Gravidade', 'Natureza', 'Linha', 'Linha relacionada', 'Data/hora', 'Valor registrado', 'Observado', 'Limite', 'Explicação', 'Recomendação', 'Registro original'];
 function data(result, records, ids = null) { const map = new Map(records.map(r => [r.id, r])), set = ids === null ? null : new Set(ids); return result.findings.filter(f => !set || set.has(f.id)).map(f => { let r = map.get(f.recordId); return [f.rule, RULES[f.rule], SEVERITIES[f.severity], f.kind === 'review' ? 'Revisão humana' : 'Violação objetiva', f.line, map.get(f.relatedId)?.line ?? '', formatTimestamp(f.timestampMs), r?.value ?? r?.rawValue ?? '', f.observed, f.threshold, f.message, f.suggestion, r?.raw ?? '']; }); }
