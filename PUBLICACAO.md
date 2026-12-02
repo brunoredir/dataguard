@@ -1,35 +1,28 @@
 # Publicação no GitHub Pages
 
-**Estado:** candidato à entrega local; publicação e licença aguardam aprovação. A conta detectada pelo conector deve ser confirmada pelo titular. Nome proposto: `dataguard`. Descrição: “Auditoria local de dados temporais: regras configuráveis, detecção de inconsistências e relatórios, sem upload ou IA em runtime.” Visibilidade proposta: pública, para uso gratuito do Pages; nenhuma mudança remota foi feita.
+**Estado:** o titular autorizou o repositório público `brunoredir/dataguard` e a licença MIT. A versão final está na branch `main` do bundle `DataGuard-publicacao-MIT.bundle`. O repositório remoto e a publicação ainda precisam ser concluídos; nenhuma URL do aplicativo foi verificada.
 
 ## Antes de publicar
 
-1. Abra o HTML autônomo no Chrome/Edge e execute o roteiro de homologação abaixo. Não envie arquivos reais. Se houver falhas, interrompa a publicação e corrija.
-2. Revise a árvore e o histórico do bundle antes do push. Os scans de padrões são heurísticos. O bundle preserva o nome e e-mail de serviço sintéticos que constam nos commits; não altera autoria nem datas. O GitHub poderá associar o push à sua conta pública.
-3. Confirme a conta, nome `dataguard`, visibilidade pública e autorização. Recomenda-se licença MIT por simplicidade, somente se o titular tiver direito de licenciar o código e aprovar a licença. Nenhum LICENSE foi aplicado. Não inclua a documentação privada de prompts, roteiro ou e-mail no repositório.
+1. Abra o HTML autônomo no Chrome/Edge e execute o roteiro de homologação abaixo com dados fictícios.
+2. Revise a árvore e o histórico antes do push. A análise de segredos é heurística. A autoria e as datas dos 21 commits originais foram preservadas. O commit adicional de preparação foi realizado pelo ChatGPT com identidade sintética de serviço.
+3. Não inclua os documentos particulares de prompts, roteiro ou e-mail do processo seletivo.
 
-## Opção recomendada: preservar o histórico Git
+## Preservar o histórico Git
 
-Baixe o bundle final, coloque-o em uma pasta vazia e instale o Git se necessário. Abra o Git Bash nessa pasta.
+No GitHub, crie um repositório público vazio chamado `dataguard` na conta `brunoredir`, sem README, sem .gitignore e sem licença automática (o arquivo LICENSE já está incluído). Descrição: “DataGuard — Plataforma de auditoria automatizada de dados temporais, com detecção de inconsistências, regras configuráveis, visualização de resultados e processamento local.”
+
+Baixe o bundle, coloque-o em uma pasta vazia e abra o Git Bash nessa pasta. Execute:
 
 ```sh
-git clone -b release/processo-seletivo dataguard-final.bundle dataguard
+git clone -b main DataGuard-publicacao-MIT.bundle dataguard
 cd dataguard
-git log --oneline
+git remote set-url origin https://github.com/brunoredir/dataguard.git
+git push -u origin main
 ```
 
-No GitHub, crie um repositório vazio chamado `dataguard` na conta aprovada (sem README, sem .gitignore, sem licença automática; decida a visibilidade). Copie a URL HTTPS real em Code. Se o clone do bundle tiver criado um remoto `origin` apontando para o bundle, substitua-o:
+Autentique-se pelo Git Credential Manager ou navegador, se solicitado. Não utilize force push. A operação transfere os 21 commits originais e o commit adicional de preparação, com a licença MIT.
 
-```sh
-git remote set-url origin <URL-HTTPS-COPIADA-DO-GITHUB>
-git push -u origin HEAD:main
-```
-
-Se não existir origin, use `git remote add origin <URL-HTTPS-COPIADA-DO-GITHUB>` antes do push. Não use force push. O push para main transfere os ancestrais reais do candidato à entrega. Se a licença MIT for aprovada, adicione o arquivo LICENSE com o titular e ano corretos e registre um commit; não invente titular.
-
-## Opção simples: ZIP
-
-Extraia `dataguard-final.zip`. Crie o repositório aprovado e faça upload do conteúdo da pasta `dataguard/` pela interface (inclua `index.html`, `assets/`, `src/`, `.nojekyll`, `demo/` e documentação). Esta opção cria um novo histórico remoto e **não preserva os commits locais**; prefira o bundle. Não envie o ZIP ou bundle como substituto de arquivos de código na raiz.
 
 ## Ativar Pages
 

@@ -1,0 +1,3 @@
+[build]
+  command = "mkdir -p dist && cp index.html .nojekyll dist/ && cp -R assets src demo dist/ && rm -f dist/demo/README.md && cp LICENSE dist/"
+  publish = "dist"

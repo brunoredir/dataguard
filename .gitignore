@@ -10,3 +10,7 @@ Thumbs.db
 *.log
 # Synthetic test fixtures may intentionally use .log
 !tests/fixtures/*.log
+
+# Netlify local link metadata
+.netlify/
+dist/

@@ -70,7 +70,7 @@ Sem uploads, telemetria, APIs, persistência ou IA integrada. Dados tratados com
 
 ## Git e publicação
 
-O histórico real do projeto está preservado no bundle distribuído. A branch `release/processo-seletivo` reúne o candidato à entrega; `main` local mantém o planejamento inicial. A publicação no GitHub Pages depende da confirmação do titular e da homologação. Não há URL pública verificada. Consulte [PUBLICACAO.md](PUBLICACAO.md) para clonar o bundle, preservar os commits e publicar sem serviços pagos. Licença ainda não aplicada, aguardando aprovação do titular.
+O histórico original está preservado no bundle distribuído. A branch `main` incorpora a versão 0.2.1 da branch `release/processo-seletivo` sem reescrever commits. A licença [MIT](LICENSE) foi autorizada pelo titular da conta brunoredir. A publicação pública foi autorizada, mas ainda depende da transferência para o GitHub e da homologação. Nenhuma URL pública do aplicativo foi verificada nesta preparação. Consulte [PUBLICACAO.md](PUBLICACAO.md) para o checklist de publicação e homologação.
 
 A base [demo/pesagens_demo.csv](demo/pesagens_demo.csv) é idêntica à amostra interna e contém dados exclusivamente sintéticos. Pode ser utilizada para testar a importação manual.
 
