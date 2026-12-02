@@ -72,3 +72,7 @@ python tests/browser.py
 ```
 
 Saídas completas: `tests/qa-evidence/`. A suíte final deve ser conferida em `suite-final.txt` (48 testes, 0 falhas nesta execução).
+
+## Verificação de entrega — 02/12/2026
+
+Branch `release/processo-seletivo`, baseada em `16b57e4`. Nova execução do comando `node --test tests/*.test.mjs`: **49 testes aprovados, zero falhas**, incluindo a comparação byte a byte da amostra CSV distribuída com `DEMO_TEXT`. O código operacional não foi modificado nesta etapa. `node scripts/standalone.mjs` gerou HTML idêntico (cmp) ao de 0.2.1. Benchmark desta etapa: 50.000 registros, 249 ocorrências, 1.749 pontos e 313 ms (Node, não navegador). `python tests/design-check.py`: OK estático, 10 pares de contraste e quatro larguras. `python tests/browser.py`: falhou em Page.goto com ERR_BLOCKED_BY_ADMINISTRATOR; tentativa HTTP por curl falhou com código 7. Não se confirmou rede, renderização, navegação real, downloads reais nem Pages. GATE: NOT RUN. Saídas em `tests/release-evidence/`. Checklist de homologação: [PUBLICACAO.md](PUBLICACAO.md).

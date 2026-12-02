@@ -56,3 +56,10 @@ A aprovação cobre SPEC.md e PLAN.md e as propostas acima. Publicação públic
 - CSV: prefixar apóstrofo também quando espaços/controles/formatação Unicode precedem um marcador de fórmula ou tabulação/CR/LF. Original permanece intacto.
 - Aplicar foco visível ao rótulo do seletor nativo recortado; checagem de CSS não substitui teclado real.
 - Entrega na branch fix/qa-hardening, sem merge ou push. Gate visual não executado devido à indisponibilidade do kit executável e bloqueio do Chromium; revisão própria, não independente.
+
+## Entrega do processo seletivo (2026-12-02)
+
+- Manter versão funcional 0.2.1, criar branch `release/processo-seletivo` sem alterar o motor ou a interface. A nova verificação inclui teste de igualdade entre o CSV sintético distribuído e a base interna.
+- Separar materiais privados de candidatura (apresentação, prompts, vídeo, e-mail) do código publicável. Não incluir temporários, caches nem `.git` no ZIP; preservar histórico por bundle Git separado.
+- Preferir push do histórico existente para repositório vazio, em vez de enviar arquivos pela interface criando histórico novo. Publicação e licença MIT apenas após aprovação do titular. Nenhum URL público criado ou verificado.
+- Homologação real pendente: erro administrativo do Chromium reproduzido; o finish gate não foi executado. Testes Node e revisão estática não substituem a homologação.

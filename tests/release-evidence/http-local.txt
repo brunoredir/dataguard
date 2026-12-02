@@ -1,0 +1,1 @@
+Tentativa HTTP local: curl retornou código 7 (não foi possível conectar à porta 8765). Nenhum status HTTP ou MIME foi confirmado. Chromium: ver browser.txt.

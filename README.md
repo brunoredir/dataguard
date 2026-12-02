@@ -4,11 +4,11 @@
 
 Auditoria local de séries temporais: importe registros de equipamentos, configure regras, investigue ocorrências e exporte relatórios. Protótipo para processo seletivo. A demonstração de pesagens é inteiramente fictícia. Nenhuma IA é usada durante o funcionamento.
 
-**Versão 0.2.1 — correções de QA, núcleo e controlador testados; validação de navegador e publicação pendentes.** Consulte [TESTES.md](TESTES.md) e [SECURITY.md](SECURITY.md).
+**Versão 0.2.1 — candidato à entrega; núcleo e controlador testados, homologação em navegador e publicação pendentes.** Consulte [TESTES.md](TESTES.md) e [SECURITY.md](SECURITY.md).
 
 ## Como usar
 
-1. Abra a versão distribuída `DataGuard-v0.2.1.html` diretamente em um navegador moderno. Se estiver usando o código-fonte modular, execute o servidor local abaixo.
+1. Abra a versão distribuída `DataGuard-final.html` diretamente em um navegador moderno. Se estiver usando o código-fonte modular, execute o servidor local abaixo.
 2. Na Visão geral, clique em **Testar demonstração** para auditar a amostra fictícia. Para um arquivo próprio, abra **Nova auditoria** e selecione/arraste um CSV, TXT ou LOG.
 3. Confira o formato e mapeie as colunas de data, hora e valor. Escolha decimal e formato de data.
 4. Habilite regras pertinentes, configure parâmetros e execute a auditoria.
@@ -70,14 +70,9 @@ Sem uploads, telemetria, APIs, persistência ou IA integrada. Dados tratados com
 
 ## Git e publicação
 
-O histórico inclui o planejamento aprovado, commits de implementação, testes, correções e documentação. O trabalho está na branch `fix/qa-hardening`; `main` mantém o planejamento original. Para clonar o bundle distribuído:
+O histórico real do projeto está preservado no bundle distribuído. A branch `release/processo-seletivo` reúne o candidato à entrega; `main` local mantém o planejamento inicial. A publicação no GitHub Pages depende da confirmação do titular e da homologação. Não há URL pública verificada. Consulte [PUBLICACAO.md](PUBLICACAO.md) para clonar o bundle, preservar os commits e publicar sem serviços pagos. Licença ainda não aplicada, aguardando aprovação do titular.
 
-```sh
-git clone -b fix/qa-hardening dataguard-v0.2.1.bundle DataGuard
-cd DataGuard
-```
-
-O remoto não foi encontrado pelo conector. Após revisão e autorização, crie um repositório vazio DataGuard, associe o remoto correto, envie `fix/qa-hardening`, revise e integre à main. No GitHub Pages, selecione Settings → Pages → Deploy from a branch → main / (root). O projeto usa caminhos relativos e `.nojekyll`. Nenhum dado real deve ser publicado. Não há URL de produção verificada.
+A base [demo/pesagens_demo.csv](demo/pesagens_demo.csv) é idêntica à amostra interna e contém dados exclusivamente sintéticos. Pode ser utilizada para testar a importação manual.
 
 ## Documentação
 

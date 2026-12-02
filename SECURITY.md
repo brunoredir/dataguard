@@ -29,3 +29,7 @@ QA04: o prefixo textual de neutralização CSV agora considera controles e carac
 - Não há auditoria independente, pentest, testes de rede em navegador ou publicação. O Chromium bloqueou navegação local por política administrativa. Ver TESTES.md.
 
 Para relatar falhas, descreva passos de reprodução usando somente dados sintéticos e indique a versão/commit, sem anexar logs confidenciais.
+
+## Revisão de entrega — 02/12/2026
+
+Busca heurística nos arquivos rastreados e em 95 blobs históricos únicos dos 20 commits da base: nenhuma correspondência para padrões de chaves GitHub/AWS, chave privada, endereços Gmail e nomes/identificadores de empresas reais pesquisados. Os commits utilizam exclusivamente identidade de serviço sintética `DataGuard Planning <planning@dataguard.invalid>`. Não há credenciais nem dados demonstrativos reais identificados na revisão; isso não é certificação de ausência de segredos. O CSV distribuído foi comparado com a constante sintética de demonstração. Sem alteração do código operacional nesta etapa; o HTML autônomo é idêntico ao anterior. Materiais do processo seletivo ficam fora do repositório publicável. Nenhuma publicação, transferência remota ou licença concedida. A homologação de segurança em navegador permanece necessária.

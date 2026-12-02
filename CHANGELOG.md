@@ -1,5 +1,11 @@
 # Changelog — DataGuard
 
+## [0.2.1] — preparação de entrega (2026-12-02)
+
+- Amostra CSV fictícia distribuída e teste de igualdade com a base interna; guia de publicação e homologação.
+- Verificação repetida: 49 testes aprovados; HTML autônomo idêntico ao anterior, sem mudanças de runtime.
+- Evidências de entrega, documentação técnica e histórico preservados. Publicação, licença e homologação real pendentes.
+
 ## [0.2.1] — 2026-12-02 — auditoria QA
 
 - Correções de escala SVG para valores constantes grandes e extremos opostos, e de detecção de saltos cuja diferença excede a faixa numérica.
