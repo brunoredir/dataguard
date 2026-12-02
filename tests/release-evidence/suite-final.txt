@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: bounds and strict jumps
+ok 1 - bounds and strict jumps
+  ---
+  duration_ms: 12.731751
+  type: 'test'
+  ...
+# Subtest: duplicate order and gaps
+ok 2 - duplicate order and gaps
+  ---
+  duration_ms: 0.521349
+  type: 'test'
+  ...
+# Subtest: flat once and reset
+ok 3 - flat once and reset
+  ---
+  duration_ms: 0.620825
+  type: 'test'
+  ...
+# Subtest: missing and invalid independently configurable
+ok 4 - missing and invalid independently configurable
+  ---
+  duration_ms: 0.470825
+  type: 'test'
+  ...
+# Subtest: statistical outlier IQR
+ok 5 - statistical outlier IQR
+  ---
+  duration_ms: 0.397013
+  type: 'test'
+  ...
+# Subtest: distinct flagged and filters
+ok 6 - distinct flagged and filters
+  ---
+  duration_ms: 0.279072
+  type: 'test'
+  ...
+# Subtest: invalid barrier and daily boundary
+ok 7 - invalid barrier and daily boundary
+  ---
+  duration_ms: 0.430073
+  type: 'test'
+  ...
+# Subtest: empty and constant domain
+ok 8 - empty and constant domain
+  ---
+  duration_ms: 1.283132
+  type: 'test'
+  ...
+# Subtest: sampling preserves all suspicious records
+ok 9 - sampling preserves all suspicious records
+  ---
+  duration_ms: 4.611757
+  type: 'test'
+  ...
+# Subtest: gap and invalid barrier
+ok 10 - gap and invalid barrier
+  ---
+  duration_ms: 0.261212
+  type: 'test'
+  ...
+# Subtest: demo golden counts and exact findings
+ok 11 - demo golden counts and exact findings
+  ---
+  duration_ms: 17.358915
+  type: 'test'
+  ...
+# Subtest: comma decimals in simple logs are not CSV delimiters
+ok 12 - comma decimals in simple logs are not CSV delimiters
+  ---
+  duration_ms: 1.09254
+  type: 'test'
+  ...
+# Subtest: one row without header remains available to map
+ok 13 - one row without header remains available to map
+  ---
+  duration_ms: 0.733856
+  type: 'test'
+  ...
+# Subtest: header-only file rejected in header mode
+ok 14 - header-only file rejected in header mode
+  ---
+  duration_ms: 0.303965
+  type: 'test'
+  ...
+# Subtest: workspace exposes five operational navigation destinations
+ok 15 - workspace exposes five operational navigation destinations
+  ---
+  duration_ms: 1.437325
+  type: 'test'
+  ...
+# Subtest: empty overview offers demo and new audit without fake metrics
+ok 16 - empty overview offers demo and new audit without fake metrics
+  ---
+  duration_ms: 0.435774
+  type: 'test'
+  ...
+# Subtest: wizard keeps the import, mapping, rules and audit controls
+ok 17 - wizard keeps the import, mapping, rules and audit controls
+  ---
+  duration_ms: 0.308097
+  type: 'test'
+  ...
+# Subtest: all static IDs unique and no external resources
+ok 18 - all static IDs unique and no external resources
+  ---
+  duration_ms: 0.401134
+  type: 'test'
+  ...
+# Subtest: QA08: keyboard focus on visually hidden file input is mirrored by visible label
+ok 19 - QA08: keyboard focus on visually hidden file input is mirrored by visible label
+  ---
+  duration_ms: 0.597656
+  type: 'test'
+  ...
+# Subtest: strict numbers
+ok 20 - strict numbers
+  ---
+  duration_ms: 1.049243
+  type: 'test'
+  ...
+# Subtest: strict calendar
+ok 21 - strict calendar
+  ---
+  duration_ms: 0.818734
+  type: 'test'
+  ...
+# Subtest: mapping by index preserves invalid rows
+ok 22 - mapping by index preserves invalid rows
+  ---
+  duration_ms: 0.718796
+  type: 'test'
+  ...
+# Subtest: quoted multiline and physical lines
+ok 23 - quoted multiline and physical lines
+  ---
+  duration_ms: 2.605497
+  type: 'test'
+  ...
+# Subtest: detect and ambiguity
+ok 24 - detect and ambiguity
+  ---
+  duration_ms: 2.432946
+  type: 'test'
+  ...
+# Subtest: bad width, blank, no header, BOM
+ok 25 - bad width, blank, no header, BOM
+  ---
+  duration_ms: 0.708003
+  type: 'test'
+  ...
+# Subtest: strict log
+ok 26 - strict log
+  ---
+  duration_ms: 0.704496
+  type: 'test'
+  ...
+# Subtest: reject malformed empty and limits
+ok 27 - reject malformed empty and limits
+  ---
+  duration_ms: 54.28882
+  type: 'test'
+  ...
+# Subtest: decode limits and invalid UTF8
+ok 28 - decode limits and invalid UTF8
+  ---
+  duration_ms: 6.123284
+  type: 'test'
+  ...
+# Subtest: QA01: separator with decimal comma and uneven rows honors header
+ok 29 - QA01: separator with decimal comma and uneven rows honors header
+  ---
+  duration_ms: 1.539439
+  type: 'test'
+  ...
+# Subtest: QA02: constant large values have nonzero finite chart span
+ok 30 - QA02: constant large values have nonzero finite chart span
+  ---
+  duration_ms: 0.544486
+  type: 'test'
+  ...
+# Subtest: QA03: extreme opposite finite values render finite SVG geometry
+ok 31 - QA03: extreme opposite finite values render finite SVG geometry
+  ---
+  duration_ms: 16.804208
+  type: 'test'
+  ...
+# Subtest: QA04: control characters before a tab cannot bypass CSV neutralization
+ok 32 - QA04: control characters before a tab cannot bypass CSV neutralization
+  ---
+  duration_ms: 0.896985
+  type: 'test'
+  ...
+# Subtest: adverse empty, whitespace, invalid bytes and single row
+ok 33 - adverse empty, whitespace, invalid bytes and single row
+  ---
+  duration_ms: 1.881779
+  type: 'test'
+  ...
+# Subtest: adverse malformed and missing records preserved, source bytes unchanged
+ok 34 - adverse malformed and missing records preserved, source bytes unchanged
+  ---
+  duration_ms: 3.620737
+  type: 'test'
+  ...
+# Subtest: adverse impossible hours and numbers, invalid config
+ok 35 - adverse impossible hours and numbers, invalid config
+  ---
+  duration_ms: 0.337476
+  type: 'test'
+  ...
+# Subtest: adverse payload rendered as escaped report and neutralized CSV
+ok 36 - adverse payload rendered as escaped report and neutralized CSV
+  ---
+  duration_ms: 0.774607
+  type: 'test'
+  ...
+# Subtest: QA07: overflow of difference between finite values still flags abrupt variation
+ok 37 - QA07: overflow of difference between finite values still flags abrupt variation
+  ---
+  duration_ms: 0.406907
+  type: 'test'
+  ...
+# Subtest: arquivo público da demonstração corresponde exatamente à amostra interna
+ok 38 - arquivo público da demonstração corresponde exatamente à amostra interna
+  ---
+  duration_ms: 1.402533
+  type: 'test'
+  ...
+# Subtest: CSV formula injection and quoting
+ok 39 - CSV formula injection and quoting
+  ---
+  duration_ms: 1.50924
+  type: 'test'
+  ...
+# Subtest: CSV scope and BOM
+ok 40 - CSV scope and BOM
+  ---
+  duration_ms: 0.618636
+  type: 'test'
+  ...
+# Subtest: HTML escapes input and includes summary
+ok 41 - HTML escapes input and includes summary
+  ---
+  duration_ms: 0.52226
+  type: 'test'
+  ...
+# Subtest: simple log recognized despite first malformed line
+ok 42 - simple log recognized despite first malformed line
+  ---
+  duration_ms: 1.745502
+  type: 'test'
+  ...
+# Subtest: chart retains last ordinary point when sampled
+ok 43 - chart retains last ordinary point when sampled
+  ---
+  duration_ms: 5.493621
+  type: 'test'
+  ...
+# Subtest: disabled rules do not flag data and preserve invalid count
+ok 44 - disabled rules do not flag data and preserve invalid count
+  ---
+  duration_ms: 1.095364
+  type: 'test'
+  ...
+# Subtest: standalone has embedded CSS and JS, valid hashes, no module or stylesheet references
+ok 45 - standalone has embedded CSS and JS, valid hashes, no module or stylesheet references
+  ---
+  duration_ms: 153.395248
+  type: 'test'
+  ...
+# Subtest: controller: empty views, demo, filters, report download, reset and reimport
+ok 46 - controller: empty views, demo, filters, report download, reset and reimport
+  ---
+  duration_ms: 201.62503
+  type: 'test'
+  ...
+# Subtest: QA05: decimal suggestion uses selected value column and later fractional rows
+ok 47 - QA05: decimal suggestion uses selected value column and later fractional rows
+  ---
+  duration_ms: 30.933666
+  type: 'test'
+  ...
+# Subtest: QA06: rule edits cancel an audit scheduled but not yet executed
+ok 48 - QA06: rule edits cancel an audit scheduled but not yet executed
+  ---
+  duration_ms: 19.532776
+  type: 'test'
+  ...
+# Subtest: adverse: drop imports bytes, invalid replacement preserves current audit and original
+ok 49 - adverse: drop imports bytes, invalid replacement preserves current audit and original
+  ---
+  duration_ms: 29.647841
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1822.107995

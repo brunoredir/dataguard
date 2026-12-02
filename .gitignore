@@ -1,0 +1,16 @@
+# Local tooling and generated evidence
+node_modules/
+.taste-skill/
+shots/
+coverage/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+# Synthetic test fixtures may intentionally use .log
+!tests/fixtures/*.log
+
+# Netlify local link metadata
+.netlify/
+dist/
